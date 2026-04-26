@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Cuaderno de Campo: bitácora de observación de patrones en niños con TEA. Registro local, privado y gratuito basado en evidencia científica.">
+<meta name="theme-color" content="#4a3a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cuaderno">
+<title>Cuaderno de Campo · Observatorio de patrones</title>
+
+<!-- Favicon (pestaña del navegador) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23fbf6ec'/><rect x='3.5' y='3.5' width='93' height='93' rx='19' fill='none' stroke='%234a3a2c' stroke-width='1.2' opacity='0.22'/><text x='50' y='76' text-anchor='middle' font-family='Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif' font-size='76' font-weight='700' fill='%234a3a2c' letter-spacing='-3'>C</text><circle cx='76' cy='32' r='5' fill='%239a7a3c'/></svg>">
+<!-- Apple touch icon (pantalla de inicio del móvil) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23fbf6ec'/><rect x='6' y='6' width='168' height='168' rx='35' fill='none' stroke='%234a3a2c' stroke-width='2' opacity='0.22'/><text x='90' y='137' text-anchor='middle' font-family='Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif' font-size='136' font-weight='700' fill='%234a3a2c' letter-spacing='-5'>C</text><circle cx='137' cy='58' r='9' fill='%239a7a3c'/></svg>">
+
+<style>
+/* ============================================================
+   CUADERNO DE CAMPO — Hoja de estilos
+   Paleta antropológica (cuaderno de campo, tonos terrosos)
+   ============================================================ */
+
+:root {
+  /* Papel y tinta — tonos cálidos pero contenidos */
+  --paper:        #fbf6ec;
+  --paper-2:      #f1e8d4;
+  --ink:          #2a2520;
+  --ink-soft:     #5b4e42;
+  --ink-mute:     #8e8170;
+  --line:         #ddd0b8;
+  --line-soft:    #ebe0c9;
+  --card:         #ffffff;
+
+  /* Color primario: tinta sepia / nogal — profesional y cálido */
+  --slate:        #4a3a2c;
+  --slate-2:      #5e4a3a;
+  --slate-soft:   #ede2d0;
+
+  /* Acentos cálidos */
+  --terracota:    #ad5d36;
+  --terracota-soft:#f5e1d3;
+  --sage:         #6a7d5a;
+  --sage-soft:    #e7ecd8;
+  --amber:        #b58134;
+  --amber-soft:   #f3e5cd;
+  --gold:         #9a7a3c;
+
+  /* Sombras con tono cuero, no gris */
+  --shadow-sm:    0 1px 2px rgba(74,58,44,0.06);
+  --shadow:       0 2px 10px rgba(74,58,44,0.08), 0 1px 3px rgba(74,58,44,0.05);
+  --shadow-lg:    0 10px 28px rgba(74,58,44,0.16), 0 2px 6px rgba(74,58,44,0.06);
+
+  --radius:       12px;
+  --radius-sm:    8px;
+  --radius-lg:    16px;
+
+  --serif:        'Charter', 'Iowan Old Style', 'Source Serif Pro', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --sans:         -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono:         'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: 90px;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+h1 { font-size: 1.85rem; line-height: 1.15; letter-spacing: -0.025em; }
+h2 { font-size: 1.4rem; line-height: 1.2; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+h4 { font-size: 1rem; line-height: 1.35; font-weight: 600; }
+
+p { color: var(--ink-soft); }
+strong { color: var(--ink); font-weight: 600; }
+
+a { color: var(--slate); text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--slate);
+  box-shadow: 0 0 0 3px rgba(154, 122, 60, 0.18);
+}
+input::placeholder, textarea::placeholder { color: var(--ink-mute); opacity: 0.7; }
+textarea { resize: vertical; min-height: 80px; line-height: 1.55; }
+label { display: block; font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 7px; font-weight: 600; letter-spacing: 0.01em; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: 0 1px 0 var(--paper-2);
+}
+
+.app-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  min-width: 0;
+}
+.app-logo {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.app-logo svg { width: 100%; height: 100%; display: block; }
+.app-title .sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow-sm);
+}
+.profile-pill:hover { border-color: var(--slate); background: var(--paper); }
+.profile-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--slate); flex: none; }
+
+main {
+  padding: 22px 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   COMPONENTES
+   ============================================================ */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.card-h .meta { font-size: 0.78rem; color: var(--ink-mute); }
+
+.card.accent { border-left: 4px solid var(--slate); }
+.card.warn   { border-left: 4px solid var(--amber); background: var(--amber-soft); border-color: var(--amber-soft); }
+.card.calm   { border-left: 4px solid var(--sage); background: var(--sage-soft); border-color: var(--sage-soft); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  background: var(--slate);
+  color: white;
+  transition: background .15s, transform .05s, box-shadow .15s;
+  box-shadow: 0 1px 2px rgba(74,58,44,0.12);
+}
+.btn:active { transform: scale(0.98); }
+.btn:hover { background: var(--slate-2); }
+.btn.ghost { background: transparent; color: var(--slate); border-color: var(--line); box-shadow: none; }
+.btn.ghost:hover { background: var(--paper-2); border-color: var(--slate); }
+.btn.subtle { background: var(--paper-2); color: var(--ink); box-shadow: none; }
+.btn.subtle:hover { background: var(--line-soft); }
+.btn.danger { background: var(--terracota); }
+.btn.danger:hover { background: #963f24; }
+.btn.full { width: 100%; }
+.btn.sm { padding: 8px 14px; font-size: 0.85rem; }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+.btn-icon:hover { background: var(--line-soft); }
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.chip:hover { border-color: var(--slate); color: var(--ink); }
+.chip.active { background: var(--slate); color: white; border-color: var(--slate); box-shadow: 0 1px 3px rgba(74,58,44,0.18); }
+.chip.accent { background: var(--terracota-soft); border-color: rgba(173,93,54,0.35); color: #7d3d1c; }
+.chip.accent:hover { border-color: var(--terracota); }
+.chip.accent.active { background: var(--terracota); color: white; border-color: var(--terracota); box-shadow: 0 1px 3px rgba(173,93,54,0.3); }
+.chip.calm { background: var(--sage-soft); border-color: rgba(106,125,90,0.35); color: #4d5e3f; }
+.chip.calm:hover { border-color: var(--sage); }
+.chip.calm.active { background: var(--sage); color: white; border-color: var(--sage); box-shadow: 0 1px 3px rgba(106,125,90,0.3); }
+.chip .x { margin-left: 5px; opacity: 0.6; }
+
+.scale {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.scale-dot {
+  flex: 1;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: all .15s;
+}
+.scale-dot:hover { border-color: var(--slate); }
+.scale-dot.active { background: var(--slate); border-color: var(--slate); color: white; font-weight: 600; }
+.scale-1 .active { background: var(--sage); border-color: var(--sage); }
+.scale-2 .active { background: var(--sage); border-color: var(--sage); }
+.scale-3 .active { background: var(--amber); border-color: var(--amber); }
+.scale-4 .active { background: var(--terracota); border-color: var(--terracota); }
+.scale-5 .active { background: var(--terracota); border-color: var(--terracota); }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ink-mute);
+}
+.empty-state h3 { color: var(--ink-soft); margin-bottom: 8px; }
+.empty-state p { font-size: 0.9rem; max-width: 320px; margin: 0 auto; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.stat-box .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-mute); margin-bottom: 6px; font-weight: 600; }
+.stat-box .value { font-family: var(--serif); font-size: 1.75rem; font-weight: 600; color: var(--ink); line-height: 1.05; letter-spacing: -0.02em; }
+.stat-box .hint { font-size: 0.78rem; color: var(--ink-mute); margin-top: 4px; }
+
+/* Separadores y secciones */
+.section-h {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  margin: 26px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-soft);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-h::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  background: var(--gold);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.section-h:first-child { margin-top: 4px; }
+
+.field { margin-bottom: 16px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-help { font-size: 0.78rem; color: var(--ink-mute); margin-top: 4px; line-height: 1.4; }
+
+.divider { height: 1px; background: var(--line-soft); margin: 16px 0; }
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 4px max(6px, env(safe-area-inset-bottom));
+  z-index: 100;
+  box-shadow: 0 -4px 16px rgba(74,58,44,0.06);
+}
+.bottom-nav .tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  font-weight: 500;
+  gap: 3px;
+  position: relative;
+  max-width: 90px;
+  transition: color .15s;
+}
+.bottom-nav .tab .icon {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.bottom-nav .tab svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.bottom-nav .tab.active { color: var(--slate); font-weight: 600; }
+.bottom-nav .tab.active::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 28px; height: 3px;
+  background: var(--gold);
+  border-radius: 0 0 3px 3px;
+}
+
+.bottom-nav .tab.fab {
+  position: relative;
+  margin-top: -24px;
+  background: var(--slate);
+  color: white;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  flex: none;
+  padding: 0;
+  font-size: 0;
+  box-shadow: 0 6px 20px rgba(74,58,44,0.28), 0 2px 6px rgba(74,58,44,0.18);
+  transition: transform .2s, box-shadow .2s;
+  border: 3px solid var(--paper);
+}
+.bottom-nav .tab.fab:hover { transform: scale(1.06); box-shadow: 0 8px 24px rgba(74,58,44,0.35), 0 2px 6px rgba(74,58,44,0.18); }
+.bottom-nav .tab.fab svg { width: 28px; height: 28px; stroke-width: 2.2; }
+.bottom-nav .tab.fab::before { display: none; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 35, 25, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 400;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeIn .2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+.modal {
+  background: var(--paper);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  width: 100%;
+  max-width: 760px;
+  max-height: 92vh;
+  overflow-y: auto;
+  animation: slideUp .25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 -8px 40px rgba(74,58,44,0.2);
+}
+
+.modal-h {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 5;
+}
+.modal-h h2 { font-size: 1.2rem; }
+.modal-body { padding: 20px; }
+.modal-foot {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  gap: 10px;
+}
+.modal-foot .btn { flex: 1; }
+
+@media (min-width: 720px) {
+  .modal-backdrop { align-items: center; padding: 20px; }
+  .modal { border-radius: var(--radius-lg); max-height: 90vh; }
+}
+
+/* ============================================================
+   VISUALIZACIONES
+   ============================================================ */
+
+.heatmap {
+  display: grid;
+  grid-template-columns: 50px repeat(4, 1fr);
+  gap: 4px;
+  font-size: 0.72rem;
+  margin: 8px 0;
+}
+.heatmap .h-corner, .heatmap .h-col, .heatmap .h-row {
+  color: var(--ink-mute);
+  text-align: center;
+  padding: 4px 2px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+}
+.heatmap .h-row { text-align: right; padding-right: 6px; text-transform: none; font-size: 0.78rem; letter-spacing: 0; }
+.heatmap .h-cell {
+  aspect-ratio: 1.4 / 1;
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid transparent;
+  position: relative;
+}
+.heatmap .h-cell[data-count="0"] { color: var(--ink-mute); opacity: 0.4; }
+
+.bar-chart .bar-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 0.85rem; }
+.bar-chart .bar-label { flex: 0 0 40%; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; font-weight: 500; }
+.bar-chart .bar-track {
+  flex: 1;
+  height: 24px;
+  background: var(--paper-2);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.bar-chart .bar-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: var(--slate);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-width: 32px;
+  transition: width .5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.bar-chart .bar-fill.terracota { background: var(--terracota); }
+.bar-chart .bar-fill.sage { background: var(--sage); }
+.bar-chart .bar-fill.amber { background: var(--amber); }
+.bar-chart .bar-count { flex: 0 0 auto; color: var(--ink-mute); font-size: 0.8rem; min-width: 32px; text-align: right; font-weight: 600; }
+
+.donut-wrap { display: flex; align-items: center; gap: 16px; }
+.donut { width: 120px; height: 120px; flex: none; }
+.donut-legend { flex: 1; font-size: 0.85rem; }
+.donut-legend .li { display: flex; align-items: center; gap: 8px; padding: 3px 0; color: var(--ink-soft); }
+.donut-legend .sw { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+
+/* ============================================================
+   LISTAS DE ENTRADAS
+   ============================================================ */
+
+.entry-list { margin-top: 8px; }
+.entry {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .18s ease;
+  box-shadow: var(--shadow-sm);
+}
+.entry:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(74,58,44,0.08), 0 1px 2px rgba(74,58,44,0.04);
+}
+.entry-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.entry-h .when { font-size: 0.82rem; color: var(--ink-mute); }
+.entry-h .badge { font-size: 0.7rem; padding: 3px 10px; border-radius: 100px; font-weight: 700; letter-spacing: 0.02em; }
+.entry-h .b-1, .entry-h .b-2 { background: var(--sage-soft); color: #4d5e3f; }
+.entry-h .b-3 { background: var(--amber-soft); color: #8a5e1c; }
+.entry-h .b-4, .entry-h .b-5 { background: var(--terracota-soft); color: #7d3d1c; }
+.entry-h .b-near { background: var(--slate-soft); color: var(--slate); }
+.entry-h .b-good { background: var(--sage-soft); color: #4d5e3f; }
+.entry-h .b-day { background: var(--paper-2); color: var(--ink-soft); }
+.entry-h .b-sit { background: var(--amber-soft); color: #8a5e1c; }
+.entry-h .b-instr { background: transparent; color: var(--ink-soft); border: 1px dashed var(--ink-mute); padding: 2px 9px; }
+.entry-h .b-mixed { background: var(--amber-soft); color: #8a5e1c; }
+.entry-h .b-over { background: var(--slate-soft); color: var(--slate); }
+.entry .body { font-size: 0.9rem; color: var(--ink); margin: 4px 0; line-height: 1.5; }
+.entry .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.entry .tag {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  background: var(--paper-2);
+  border-radius: 100px;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   ONBOARDING / WELCOME
+   ============================================================ */
+
+.welcome {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: 300;
+  overflow-y: auto;
+  padding: 56px 24px 40px;
+}
+.welcome-inner { max-width: 480px; margin: 0 auto; }
+.welcome-logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: block;
+}
+.welcome-logo svg { width: 100%; height: 100%; display: block; }
+.welcome .eyebrow {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.welcome .eyebrow::before, .welcome .eyebrow::after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+.welcome h1 { font-size: 2.2rem; margin-bottom: 12px; line-height: 1.1; letter-spacing: -0.02em; }
+.welcome .lead {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  line-height: 1.45;
+}
+.welcome p { margin-bottom: 14px; line-height: 1.65; color: var(--ink-soft); }
+.welcome p strong { color: var(--ink); }
+.welcome .ornament {
+  text-align: center;
+  font-family: var(--serif);
+  color: var(--gold);
+  letter-spacing: 0.6em;
+  margin: 32px 0 26px;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.welcome .ornament::before, .welcome .ornament::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--line);
+}
+.welcome .btn { margin-top: 10px; padding: 14px 22px; font-size: 1rem; }
+
+/* ============================================================
+   GLOSARIO / TOOLTIP
+   ============================================================ */
+
+.gloss {
+  border-bottom: 1px dashed var(--gold);
+  cursor: help;
+  color: var(--slate);
+  font-weight: 500;
+}
+
+/* Risk indicator */
+.risk-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  border: 1px solid var(--line-soft);
+  border-left: 4px solid var(--sage);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.risk-card.medium { border-left-color: var(--amber); background: linear-gradient(90deg, var(--amber-soft) 0%, var(--card) 30%); }
+.risk-card.high { border-left-color: var(--terracota); background: linear-gradient(90deg, var(--terracota-soft) 0%, var(--card) 30%); }
+.risk-card .level {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.risk-card .reasons { font-size: 0.85rem; color: var(--ink-soft); margin-top: 6px; }
+
+/* ============================================================
+   MEDIA QUERIES
+   ============================================================ */
+
+@media (min-width: 600px) {
+  body { font-size: 16.5px; }
+  .stat-row { grid-template-columns: repeat(4, 1fr); }
+  .heatmap { grid-template-columns: 60px repeat(7, 1fr); }
+}
+
+@media (min-width: 900px) {
+  main { padding: 28px; }
+  .app-header { padding: 18px 28px; }
+}
+
+/* ============================================================
+   PRINT — Informe imprimible
+   ============================================================ */
+
+@media print {
+  body { background: white; padding: 0; }
+  .app-header, .bottom-nav, .modal-backdrop, .no-print { display: none !important; }
+  main { max-width: 100%; padding: 20px; }
+  .card { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; margin-bottom: 12px; }
+  h1, h2 { color: black; }
+  .heatmap .h-cell { border: 1px solid #ccc; }
+  .print-only { display: block !important; }
+  .print-header { display: block !important; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #333; }
+  .print-header h1 { font-family: var(--serif); margin-bottom: 4px; }
+  .print-header .meta { font-size: 0.85rem; color: #555; }
+}
+.print-only, .print-header { display: none; }
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ENCABEZADO
+     ============================================================ -->
+<header class="app-header">
+  <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+    <span class="app-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="var(--paper)"/>
+        <rect x="3.5" y="3.5" width="93" height="93" rx="19" fill="none" stroke="var(--slate)" stroke-width="2.2" opacity="0.85"/>
+        <text x="50" y="76" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-size="76" font-weight="700" fill="var(--slate)" letter-spacing="-3">C</text>
+        <circle cx="76" cy="32" r="5.5" fill="var(--gold)"/>
+      </svg>
+    </span>
+    <div class="app-title">
+      Cuaderno de Campo
+      <span class="sub">Observatorio de patrones</span>
+    </div>
+  </div>
+  <button class="profile-pill" id="profile-pill" onclick="openProfileSwitcher()">
+    <span class="dot"></span>
+    <span id="profile-name">Sin perfil</span>
+  </button>
+</header>
+
+<!-- Cabecera para impresión -->
+<div class="print-header print-only">
+  <h1>Cuaderno de Campo · Informe de observación</h1>
+  <div class="meta" id="print-meta"></div>
+</div>
+
+<!-- ============================================================
+     ÁREA PRINCIPAL
+     ============================================================ -->
+<main id="main"></main>
+
+<!-- ============================================================
+     NAVEGACIÓN INFERIOR
+     ============================================================ -->
+<nav class="bottom-nav">
+  <button class="tab active" data-view="home" onclick="navigate('home')">
+    <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h14V10"/></svg></span>
+    Inicio
+  </button>
+  <button class="tab" data-view="patterns" onclick="navigate('patterns')">
+    <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 18h4v-6H3v6zm7 0h4V6h-4v12zm7 0h4v-9h-4v9z"/></svg></span>
+    Patrones
+  </button>
+  <button class="tab fab" onclick="openRegisterMenu()" aria-label="Registrar">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button class="tab" data-view="diary" onclick="navigate('diary')">
+    <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z M5 8h14 M9 4v16"/></svg></span>
+    Bitácora
+  </button>
+  <button class="tab" data-view="info" onclick="navigate('info')">
+    <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v0M12 11v6"/></svg></span>
+    Saber
+  </button>
+</nav>
+
+<!-- Contenedor de modales -->
+<div id="modal-root"></div>
+
+<!-- Pantalla de bienvenida (se oculta cuando hay perfil) -->
+<div id="welcome" class="welcome" style="display:none">
+  <div class="welcome-inner">
+    <div class="welcome-logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="22" fill="var(--card)"/>
+        <rect x="3.5" y="3.5" width="93" height="93" rx="19" fill="none" stroke="var(--slate)" stroke-width="2.2" opacity="0.9"/>
+        <text x="50" y="76" text-anchor="middle" font-family="Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif" font-size="76" font-weight="700" fill="var(--slate)" letter-spacing="-3">C</text>
+        <circle cx="76" cy="32" r="5.5" fill="var(--gold)"/>
+      </svg>
+    </div>
+    <div class="eyebrow">Observatorio de patrones</div>
+    <h1>Cuaderno de Campo</h1>
+    <p class="lead">Una bitácora para observar, sin juzgar, los patrones que rodean los episodios de desbordamiento en niños con rasgos del espectro autista.</p>
+
+    <p>Los antropólogos no llegan a una tribu nueva con un veredicto. Llegan con un cuaderno. <strong>Anotan lo que ven, cuándo, dónde, en qué orden</strong>. Solo después &mdash;cuando hay suficientes notas&mdash; aparecen los patrones.</p>
+
+    <p>Esta herramienta aplica esa misma mirada al hogar: registra los episodios cuando ocurren, anota lo que pasó antes (no solo en los minutos previos, también la noche de sueño, el ánimo del despertar, una otitis larvada) y, después de dos o tres semanas, deja que los datos hablen.</p>
+
+    <div class="ornament">·</div>
+
+    <p>Está construida sobre cuatro marcos validados: el modelo de cuatro términos de Carr (setting events, antecedentes, conducta, consecuencia), las fases del episodio descritas por Myles &amp; Southwick, la literatura sobre sobrecarga sensorial y la consideración de comorbilidades médicas como factor amplificador.</p>
+
+    <p>Todo se guarda <strong>solo en este dispositivo</strong>. No hay servidor, ni registro, ni cuenta. Puedes exportar tus datos a un archivo cuando quieras.</p>
+
+    <div class="ornament">·</div>
+
+    <p>Para empezar, crea un perfil. Puedes crear varios si observas a más de un niño, o si participan más cuidadores en el registro.</p>
+
+    <button class="btn full" onclick="openProfileCreate()">Crear primer perfil</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   APLICACIÓN — Lógica completa
+   ============================================================ */
+
+// La lógica se carga después
+</script>
+
+<script>
+/* ============================================================
+   1. CATÁLOGOS — Categorías predefinidas (basadas en evidencia)
+   ============================================================ */
+
+const CAT = {
+  // Antecedentes sensoriales (literatura: ~94-96% de personas TEA reportan diferencias sensoriales)
+  sensorial: [
+    { id: 's_luz_fluo',    label: 'Luz fluorescente' },
+    { id: 's_luz_brillante',label: 'Luz brillante / sol' },
+    { id: 's_luz_cambio',  label: 'Cambio brusco de luz' },
+    { id: 's_pantalla',    label: 'Pantalla / TV' },
+    { id: 's_ruido_fuerte',label: 'Ruido fuerte inesperado' },
+    { id: 's_ruido_multi', label: 'Varios sonidos a la vez' },
+    { id: 's_voz_alta',    label: 'Voces altas / gritos' },
+    { id: 's_eco',         label: 'Espacio con eco' },
+    { id: 's_textura_ropa',label: 'Textura de ropa / etiqueta' },
+    { id: 's_textura_com', label: 'Textura de comida' },
+    { id: 's_olor_fuerte', label: 'Olor fuerte' },
+    { id: 's_temp_calor',  label: 'Calor / sudor' },
+    { id: 's_temp_frio',   label: 'Frío' },
+    { id: 's_aglomeracion',label: 'Aglomeración / mucha gente' },
+    { id: 's_tacto_inesp', label: 'Contacto físico inesperado' },
+    { id: 's_picor',       label: 'Picor / molestia corporal' },
+  ],
+  // Antecedentes de demanda / transición / social
+  demanda: [
+    { id: 'd_transicion',  label: 'Transición de actividad' },
+    { id: 'd_fin_pref',    label: 'Acabar actividad preferida' },
+    { id: 'd_comenzar',    label: 'Empezar actividad no deseada' },
+    { id: 'd_negativa',    label: 'Le dijeron "no"' },
+    { id: 'd_demanda',     label: 'Petición / orden directa' },
+    { id: 'd_espera',      label: 'Tener que esperar' },
+    { id: 'd_imprevisto',  label: 'Cambio imprevisto de plan' },
+    { id: 'd_eleccion',    label: 'Tener que elegir' },
+    { id: 'd_pregunta',    label: 'Pregunta abierta / incómoda' },
+    { id: 'd_correccion',  label: 'Corrección / regañina' },
+    { id: 'd_grupo',       label: 'Interacción de grupo' },
+    { id: 'd_extrano',     label: 'Persona desconocida' },
+    { id: 'd_separacion',  label: 'Separación de figura referente' },
+    { id: 'd_competir',    label: 'Competir / perder un juego' },
+    { id: 'd_fotos',       label: 'Le hicieron foto / mirada fija' },
+    { id: 'd_no_entendido',label: 'No le entendieron / no se hizo entender' },
+  ],
+  // Señales tempranas (rumbling / preludio)
+  tempranas: [
+    { id: 'e_pasea',       label: 'Pasea / camina sin destino' },
+    { id: 'e_stim',        label: 'Aumento de stimming' },
+    { id: 'e_repite',      label: 'Pregunta o frase repetida' },
+    { id: 'e_tapa_oidos',  label: 'Se tapa oídos' },
+    { id: 'e_tapa_ojos',   label: 'Se tapa ojos' },
+    { id: 'e_tension',     label: 'Tensa cuerpo / mandíbula' },
+    { id: 'e_uñas',        label: 'Se muerde uñas / labio' },
+    { id: 'e_retraido',    label: 'Se retrae / busca esconderse' },
+    { id: 'e_silencio',    label: 'Silencio inusual' },
+    { id: 'e_voz_baja',    label: 'Habla más bajo' },
+    { id: 'e_voz_alta',    label: 'Habla más alto' },
+    { id: 'e_mirada',      label: 'Mirada perdida / ausente' },
+    { id: 'e_inquieto',    label: 'Inquietud motora' },
+    { id: 'e_aferra',      label: 'Se aferra a un objeto' },
+    { id: 'e_busca',       label: 'Busca contacto físico' },
+    { id: 'e_evita',       label: 'Evita contacto físico' },
+    { id: 'e_quejas',      label: 'Quejas vagas / "no sé"' },
+    { id: 'e_resp_rapida', label: 'Respiración acelerada' },
+  ],
+  // Conducta observada
+  conducta: [
+    { id: 'c_grita',       label: 'Grita' },
+    { id: 'c_llora',       label: 'Llora intensamente' },
+    { id: 'c_suelo',       label: 'Se tira al suelo' },
+    { id: 'c_corre',       label: 'Sale corriendo' },
+    { id: 'c_golpea_obj',  label: 'Golpea objetos' },
+    { id: 'c_lanza',       label: 'Lanza objetos' },
+    { id: 'c_golpea_per',  label: 'Pega a otra persona' },
+    { id: 'c_muerde',      label: 'Muerde' },
+    { id: 'c_autolesion',  label: 'Se golpea / autolesión' },
+    { id: 'c_pateo',       label: 'Patea' },
+    { id: 'c_se_aisla',    label: 'Se aísla / no responde' },
+    { id: 'c_rigidez',     label: 'Se queda rígido' },
+    { id: 'c_huida',       label: 'Se esconde' },
+    { id: 'c_destruye',    label: 'Destruye / rompe algo' },
+    { id: 'c_palabras',    label: 'Insulta / palabras hirientes' },
+    { id: 'c_repetitivo',  label: 'Movimientos repetitivos intensos' },
+  ],
+  // Estrategias que pueden ayudar
+  ayuda: [
+    { id: 'a_quitar_estim', label: 'Retirar el estímulo' },
+    { id: 'a_lugar_calma', label: 'Llevar a lugar tranquilo' },
+    { id: 'a_silencio',    label: 'Silencio / no hablarle' },
+    { id: 'a_voz_baja',    label: 'Hablarle muy bajo' },
+    { id: 'a_dist_fisica', label: 'Mantener distancia física' },
+    { id: 'a_abrazo',      label: 'Abrazo / presión profunda' },
+    { id: 'a_objeto',      label: 'Objeto de regulación' },
+    { id: 'a_audifonos',   label: 'Cascos / silencio' },
+    { id: 'a_gafas',       label: 'Gafas de sol / luz baja' },
+    { id: 'a_anticipa',    label: 'Anticipación verbal' },
+    { id: 'a_pictograma',  label: 'Pictograma / apoyo visual' },
+    { id: 'a_eleccion',    label: 'Ofrecer una elección concreta' },
+    { id: 'a_humor',       label: 'Humor / desviar' },
+    { id: 'a_movimiento',  label: 'Movimiento / saltar' },
+    { id: 'a_agua',        label: 'Agua / lavar cara' },
+    { id: 'a_comida',      label: 'Algo de comer' },
+    { id: 'a_canto',       label: 'Canto / melodía' },
+    { id: 'a_esperar',     label: 'Esperar sin intervenir' },
+    { id: 'a_ventana',     label: 'Aire libre' },
+  ],
+  // Empeoradores
+  empeora: [
+    { id: 'w_hablarle',    label: 'Hablarle / razonar' },
+    { id: 'w_voz_alta',    label: 'Subir el tono' },
+    { id: 'w_tocarle',     label: 'Tocarle / sujetarle' },
+    { id: 'w_publico',     label: 'Quedarse en sitio público' },
+    { id: 'w_castigo',     label: 'Amenaza / castigo' },
+    { id: 'w_tiempo',      label: 'Apurar el tiempo' },
+    { id: 'w_otros',       label: 'Que otros intervinieran' },
+    { id: 'w_insistir',    label: 'Insistir en la demanda' },
+  ],
+  // Lugares por defecto
+  lugares: [
+    'Casa · cocina', 'Casa · salón', 'Casa · baño', 'Casa · dormitorio',
+    'Coche', 'Calle', 'Parque',
+    'Colegio · aula', 'Colegio · patio', 'Colegio · comedor',
+    'Supermercado', 'Restaurante', 'Casa de familiares',
+  ],
+  // Actividades por defecto
+  actividades: [
+    'Comida', 'Cena', 'Desayuno', 'Merienda',
+    'Levantarse', 'Vestirse', 'Lavarse / ducha',
+    'Acostarse', 'Tareas escolares',
+    'Pantalla / videojuego', 'Juego solitario', 'Juego en grupo',
+    'Visita médica', 'Ir al cole', 'Salir del cole',
+  ],
+  // Tipos de situación / patrón observado (no son episodios completos pero conviene rastrear)
+  situaciones: [
+    { id: 'sit_interrump',  label: 'Interrumpe atención del adulto' },
+    { id: 'sit_sabotaje',   label: 'Sabotea cuando no es protagonista' },
+    { id: 'sit_llamada',    label: 'Sabotaje de llamada / videollamada' },
+    { id: 'sit_rechazo_elogio', label: 'Rechaza / niega el elogio' },
+    { id: 'sit_insulto',    label: 'Insulto o palabra hiriente' },
+    { id: 'sit_capricho',   label: 'Capricho instrumental (busca algo concreto)' },
+    { id: 'sit_oposicion',  label: 'Oposicionismo a una petición' },
+    { id: 'sit_demanda_inm',label: 'Demanda inmediata sin tolerar espera' },
+    { id: 'sit_negociar',   label: 'Negocia / regatea reglas' },
+    { id: 'sit_huir',       label: 'Huye de la situación' },
+    { id: 'sit_riendo',     label: 'Conducta provocadora "como riéndose"' },
+    { id: 'sit_lloriqueo',  label: 'Lloriqueo / queja prolongada' },
+  ],
+  // Estrategias usadas en el momento (para situaciones)
+  intervencion: [
+    { id: 'iv_anticipa',    label: 'Anticipé con tiempo' },
+    { id: 'iv_frase_corta', label: 'Frase corta de límite' },
+    { id: 'iv_extincion',   label: 'No reaccioné (extinción)' },
+    { id: 'iv_alternativa', label: 'Le di alternativa concreta' },
+    { id: 'iv_redirigir',   label: 'Redirigí la atención' },
+    { id: 'iv_validar',     label: 'Validé la emoción' },
+    { id: 'iv_consec',      label: 'Consecuencia natural' },
+    { id: 'iv_riniendo',    label: 'Le reñí' },
+    { id: 'iv_cediendo',    label: 'Cedí / le di lo que pedía' },
+    { id: 'iv_explico',     label: 'Le expliqué / razoné' },
+    { id: 'iv_ignorar',     label: 'Lo ignoré durante un rato' },
+    { id: 'iv_separar',     label: 'Me separé / aparté' },
+  ],
+};
+
+/* Tipo de aviso previo (adaptado a perfiles con señales sutiles, internas o enmascaradas) */
+const AVISO = [
+  { id: 'claro',       label: 'Aviso con tiempo (minutos)',  desc: 'Pude detectar señales con margen para intervenir' },
+  { id: 'corto',       label: 'Aviso muy breve (segundos)',  desc: 'Hubo señal pero apenas tiempo de actuar' },
+  { id: 'tardio',      label: 'Lo vi cuando ya escalaba',    desc: 'Las señales pasaron desapercibidas hasta tarde' },
+  { id: 'sin_aviso',   label: 'Pareció surgir de golpe',     desc: 'Sin señales externas observables' },
+  { id: 'no_presente', label: 'No estaba presente al inicio',desc: 'Otra persona estaba con el niño' },
+];
+
+
+/* ============================================================
+   2. CAPA DE DATOS — localStorage, perfiles y modelo
+   ============================================================ */
+
+const KEY = 'cuaderno_v1';
+
+const DB = {
+  load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return { profiles: [], current: null, version: 1 };
+      const data = JSON.parse(raw);
+      if (!data.profiles) data.profiles = [];
+      return data;
+    } catch (e) {
+      console.error('Error cargando datos', e);
+      return { profiles: [], current: null, version: 1 };
+    }
+  },
+  save(data) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      alert('No se pudo guardar. Es posible que el almacenamiento esté lleno.');
+      return false;
+    }
+  },
+  getCurrent() {
+    const data = this.load();
+    if (!data.current) return null;
+    return data.profiles.find(p => p.id === data.current) || null;
+  },
+  setCurrent(id) {
+    const data = this.load();
+    data.current = id;
+    this.save(data);
+  },
+  createProfile(name, age) {
+    const data = this.load();
+    const profile = {
+      id: 'p_' + Date.now(),
+      name: name || 'Sin nombre',
+      age: age || '',
+      created: new Date().toISOString(),
+      episodes: [],
+      nearMisses: [],
+      goodDays: [],
+      situations: [],
+      dailyLogs: [],
+      customTags: { sensorial: [], demanda: [], tempranas: [], ayuda: [], lugares: [], actividades: [], situaciones: [] },
+      // Mapa del territorio: contexto del niño
+      territorio: {
+        personas: [],
+        observaciones: '',
+      },
+    };
+    data.profiles.push(profile);
+    data.current = profile.id;
+    this.save(data);
+    return profile;
+  },
+  updateProfile(profile) {
+    const data = this.load();
+    const i = data.profiles.findIndex(p => p.id === profile.id);
+    if (i >= 0) {
+      data.profiles[i] = profile;
+      this.save(data);
+    }
+  },
+  deleteProfile(id) {
+    const data = this.load();
+    data.profiles = data.profiles.filter(p => p.id !== id);
+    if (data.current === id) {
+      data.current = data.profiles[0] ? data.profiles[0].id : null;
+    }
+    this.save(data);
+  },
+  addEpisode(ep) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.episodes.unshift({ ...ep, id: 'e_' + Date.now(), kind: 'episode' });
+    this.updateProfile(p);
+  },
+  updateEpisode(ep) {
+    const p = this.getCurrent();
+    if (!p) return;
+    const i = p.episodes.findIndex(e => e.id === ep.id);
+    if (i >= 0) { p.episodes[i] = ep; this.updateProfile(p); }
+  },
+  deleteEpisode(id) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.episodes = p.episodes.filter(e => e.id !== id);
+    this.updateProfile(p);
+  },
+  addNearMiss(nm) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.nearMisses.unshift({ ...nm, id: 'n_' + Date.now(), kind: 'near' });
+    this.updateProfile(p);
+  },
+  deleteNearMiss(id) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.nearMisses = p.nearMisses.filter(e => e.id !== id);
+    this.updateProfile(p);
+  },
+  addGoodDay(gd) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.goodDays.unshift({ ...gd, id: 'g_' + Date.now(), kind: 'good' });
+    this.updateProfile(p);
+  },
+  deleteGoodDay(id) {
+    const p = this.getCurrent();
+    if (!p) return;
+    p.goodDays = p.goodDays.filter(e => e.id !== id);
+    this.updateProfile(p);
+  },
+  addSituation(s) {
+    const p = this.getCurrent();
+    if (!p) return;
+    if (!p.situations) p.situations = [];
+    p.situations.unshift({ ...s, id: 's_' + Date.now(), kind: 'situation' });
+    this.updateProfile(p);
+  },
+  deleteSituation(id) {
+    const p = this.getCurrent();
+    if (!p) return;
+    if (!p.situations) return;
+    p.situations = p.situations.filter(e => e.id !== id);
+    this.updateProfile(p);
+  },
+  addDailyLog(log) {
+    const p = this.getCurrent();
+    if (!p) return;
+    // Sustituye si ya hay uno de esa fecha
+    p.dailyLogs = p.dailyLogs.filter(l => l.date !== log.date);
+    p.dailyLogs.unshift({ ...log, id: 'd_' + (log.date) });
+    this.updateProfile(p);
+  },
+  getDailyLog(date) {
+    const p = this.getCurrent();
+    if (!p) return null;
+    return p.dailyLogs.find(l => l.date === date) || null;
+  },
+  exportAll() {
+    return JSON.stringify(this.load(), null, 2);
+  },
+  importAll(jsonStr) {
+    try {
+      const data = JSON.parse(jsonStr);
+      if (!data.profiles) throw new Error('Formato inválido');
+      this.save(data);
+      return true;
+    } catch (e) {
+      alert('Archivo no válido: ' + e.message);
+      return false;
+    }
+  },
+};
+
+/* ============================================================
+   3. UTILIDADES
+   ============================================================ */
+
+const U = {
+  fmtDate(d) {
+    if (typeof d === 'string') d = new Date(d);
+    return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+  },
+  fmtDateTime(d) {
+    if (typeof d === 'string') d = new Date(d);
+    return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) +
+           ' · ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  },
+  fmtTime(d) {
+    if (typeof d === 'string') d = new Date(d);
+    return d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  },
+  todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' +
+           String(d.getMonth() + 1).padStart(2, '0') + '-' +
+           String(d.getDate()).padStart(2, '0');
+  },
+  toLocalDateTimeInput(d) {
+    if (!d) d = new Date();
+    if (typeof d === 'string') d = new Date(d);
+    const pad = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+           'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  },
+  daysBetween(d1, d2) {
+    const a = new Date(d1), b = new Date(d2);
+    return Math.round((b - a) / (1000 * 60 * 60 * 24));
+  },
+  esc(s) {
+    if (s == null) return '';
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    })[c]);
+  },
+  weekday(d) {
+    if (typeof d === 'string') d = new Date(d);
+    return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()];
+  },
+  getCatalog(name) {
+    const p = DB.getCurrent();
+    const base = CAT[name] || [];
+    if (!p || !p.customTags || !p.customTags[name]) return base;
+    return [...base, ...p.customTags[name]];
+  },
+  catLabel(name, id) {
+    const cat = this.getCatalog(name);
+    const found = cat.find(c => c.id === id);
+    return found ? found.label : id;
+  },
+  pluralize(n, sing, plur) {
+    return n === 1 ? sing : plur;
+  },
+};
+
+/* ============================================================
+   4. ENRUTADOR / VISTAS PRINCIPALES
+   ============================================================ */
+
+let CURRENT_VIEW = 'home';
+
+function navigate(view) {
+  CURRENT_VIEW = view;
+  document.querySelectorAll('.bottom-nav .tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === view);
+  });
+  render();
+}
+
+function render() {
+  const p = DB.getCurrent();
+  if (!p) {
+    document.getElementById('welcome').style.display = 'block';
+    document.getElementById('main').innerHTML = '';
+    return;
+  }
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('profile-name').textContent = p.name;
+
+  const main = document.getElementById('main');
+  switch (CURRENT_VIEW) {
+    case 'home': main.innerHTML = renderHome(p); break;
+    case 'patterns': main.innerHTML = renderPatterns(p); afterPatternsRender(p); break;
+    case 'diary': main.innerHTML = renderDiary(p); break;
+    case 'info': main.innerHTML = renderInfo(p); break;
+    default: main.innerHTML = renderHome(p);
+  }
+  window.scrollTo(0, 0);
+}
+
+
+/* ============================================================
+   5. VISTA: INICIO
+   ============================================================ */
+
+function renderHome(p) {
+  const today = U.todayISO();
+  const todayLog = DB.getDailyLog(today);
+  const allEvents = [...p.episodes, ...p.nearMisses, ...p.goodDays];
+  const totalDays = allEvents.length === 0 ? 0 :
+    U.daysBetween(allEvents[allEvents.length - 1].datetime || allEvents[allEvents.length - 1].date, new Date()) + 1;
+
+  // Stats rápidas
+  const last7 = p.episodes.filter(e => U.daysBetween(e.datetime, new Date()) <= 7).length;
+  const last30 = p.episodes.filter(e => U.daysBetween(e.datetime, new Date()) <= 30).length;
+  const nearLast7 = p.nearMisses.filter(e => U.daysBetween(e.datetime, new Date()) <= 7).length;
+  const lastEp = p.episodes[0];
+  const sinceLast = lastEp ? U.daysBetween(lastEp.datetime, new Date()) : null;
+
+  // Riesgo del día
+  const risk = computeRiskScore(todayLog);
+
+  // Insight rápido si hay datos suficientes
+  const insight = computeQuickInsight(p);
+
+  let html = '';
+
+  // Saludo
+  html += `<div style="margin-bottom: 16px;">
+    <h1>${U.esc(p.name)}</h1>
+    <p style="font-size:0.9rem; color:var(--ink-mute); margin-top:4px;">
+      ${totalDays > 0 ? totalDays + ' ' + U.pluralize(totalDays, 'día', 'días') + ' de observación' : 'Aún sin registros'}
+    </p>
+  </div>`;
+
+  // Diario del día
+  if (!todayLog) {
+    html += `<div class="card warn">
+      <h3>Diario del día pendiente</h3>
+      <p style="margin: 8px 0 12px; font-size:0.9rem;">Hoy aún no has registrado el sueño, ánimo y salud. Estos son <span class="gloss" onclick="showGloss('setting_event')">setting events</span> &mdash; condiciones lentas que predisponen al niño a responder de forma distinta. Lo ideal es rellenarlo al final del día.</p>
+      <button class="btn full" onclick="openDailyCheckIn()">Rellenar diario del día</button>
+    </div>`;
+  } else {
+    html += `<div class="card calm">
+      <div class="card-h">
+        <h4>Diario de hoy registrado</h4>
+        <button class="btn ghost sm" onclick="openDailyCheckIn()">Editar</button>
+      </div>
+      <p style="font-size:0.85rem;">${describeDailyLog(todayLog)}</p>
+    </div>`;
+  }
+
+  // Riesgo del día (si hay check-in)
+  if (todayLog) {
+    const riskClass = risk.level === 'alto' ? 'high' : (risk.level === 'medio' ? 'medium' : '');
+    html += `<div class="risk-card ${riskClass}">
+      <div class="level">Riesgo del día: ${risk.level}</div>
+      <div class="reasons">${risk.reasons || 'Setting events sin factores que amplifiquen el riesgo.'}</div>
+    </div>`;
+  }
+
+  // Acciones rápidas
+  html += `<div class="section-h">Registro rápido</div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+    <button class="btn" onclick="openEpisodeForm()">Episodio</button>
+    <button class="btn ghost" onclick="openNearMissForm()">Casi-episodio</button>
+    <button class="btn ghost" onclick="openSituationForm()">Situación / patrón</button>
+    <button class="btn ghost" onclick="openGoodDayForm()">Día tranquilo</button>
+  </div>
+  <div style="margin-bottom:14px;">
+    <button class="btn subtle full sm" onclick="openStrategiesGuide()">Ver guía de estrategias</button>
+  </div>`;
+
+  // Estadísticas
+  html += `<div class="section-h">Resumen</div>
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="label">Episodios 7 días</div>
+      <div class="value">${last7}</div>
+    </div>
+    <div class="stat-box">
+      <div class="label">Episodios 30 días</div>
+      <div class="value">${last30}</div>
+    </div>
+    <div class="stat-box">
+      <div class="label">Casi-episodios 7 días</div>
+      <div class="value">${nearLast7}</div>
+      <div class="hint">Detectados en preludio</div>
+    </div>
+    <div class="stat-box">
+      <div class="label">Sin episodios desde</div>
+      <div class="value">${sinceLast === null ? '—' : sinceLast + 'd'}</div>
+    </div>
+  </div>`;
+
+  // Insight cualitativo
+  if (insight) {
+    html += `<div class="card accent" style="margin-top:14px;">
+      <h4 style="margin-bottom:6px;">Lectura provisional</h4>
+      <p style="font-size:0.9rem;">${insight}</p>
+    </div>`;
+  } else if (p.episodes.length > 0 && p.episodes.length < 5) {
+    html += `<div class="card" style="margin-top:14px;">
+      <h4 style="margin-bottom:6px;">Periodo de observación</h4>
+      <p style="font-size:0.9rem;">Tienes ${p.episodes.length} ${U.pluralize(p.episodes.length, 'episodio registrado', 'episodios registrados')}. Los patrones suelen aparecer a partir de 10-15 episodios o 2-3 semanas de registro continuo. <strong>Sigue anotando, sin interpretar todavía</strong>.</p>
+    </div>`;
+  }
+
+  return html;
+}
+
+function describeDailyLog(log) {
+  const parts = [];
+  if (log.sleep_hours) parts.push(`Sueño: ${log.sleep_hours}h`);
+  if (log.sleep_descriptors && log.sleep_descriptors.length) {
+    const labels = { difficult_falling: 'le costó dormirse', night_waking: 'despertar nocturno', early_waking: 'despertar muy temprano', restless: 'sueño inquieto', difficult_rising: 'le costó levantarse', rested: 'descansó bien' };
+    parts.push(log.sleep_descriptors.map(d => labels[d] || d).join(', '));
+  } else if (log.sleep_quality) {
+    parts.push(`calidad ${log.sleep_quality}/5`);
+  }
+  if (log.morning_mood) parts.push(`ánimo ${log.morning_mood}/5`);
+  const meals = [];
+  if (log.breakfast === 'little' || log.breakfast === 'none') meals.push('desayuno ' + (log.breakfast === 'none' ? 'nada' : 'poco'));
+  if (log.lunch === 'little' || log.lunch === 'none') meals.push('comida ' + (log.lunch === 'none' ? 'nada' : 'poco'));
+  if (log.dinner === 'little' || log.dinner === 'none') meals.push('cena ' + (log.dinner === 'none' ? 'nada' : 'poco'));
+  if (meals.length) parts.push(meals.join(', '));
+  if (log.illness) parts.push('malestar / enfermedad');
+  if (log.routine_change) parts.push('cambio de rutina');
+  if (log.yesterday_episode || log.yesterday_conflict || log.yesterday_school) {
+    const y = [];
+    if (log.yesterday_episode) y.push('episodio ayer');
+    if (log.yesterday_conflict) y.push('conflicto ayer');
+    if (log.yesterday_school) y.push('asunto del cole');
+    parts.push('lastre: ' + y.join(', '));
+  }
+  return parts.join(' · ') || 'Sin observaciones especiales';
+}
+
+function computeRiskScore(log) {
+  if (!log) return { level: 'sin datos', reasons: '' };
+  let score = 0;
+  const reasons = [];
+  if (log.sleep_hours && log.sleep_hours < 7) { score += 2; reasons.push('sueño escaso'); }
+  // Descriptores de sueño
+  if (log.sleep_descriptors) {
+    if (log.sleep_descriptors.includes('night_waking')) { score += 1; reasons.push('despertar nocturno'); }
+    if (log.sleep_descriptors.includes('restless')) { score += 1; reasons.push('sueño inquieto'); }
+    if (log.sleep_descriptors.includes('difficult_falling')) { score += 1; reasons.push('le costó dormirse'); }
+    if (log.sleep_descriptors.includes('difficult_rising')) { score += 1; reasons.push('despertar difícil'); }
+  }
+  if (log.sleep_quality && log.sleep_quality <= 2) { score += 1; reasons.push('mal sueño'); }
+  if (log.morning_mood && log.morning_mood <= 2) { score += 1; reasons.push('ánimo bajo'); }
+  if (log.appetite && log.appetite <= 2) { score += 1; reasons.push('poco apetito'); }
+  if (log.illness) { score += 2; reasons.push('malestar / enfermedad'); }
+  if (log.routine_change) { score += 1; reasons.push('cambio de rutina'); }
+  if (log.medication_change) { score += 1; reasons.push('cambio de medicación'); }
+  // Lastre del día anterior
+  if (log.yesterday_episode) { score += 2; reasons.push('episodio ayer'); }
+  if (log.yesterday_conflict) { score += 1; reasons.push('conflicto sin cerrar'); }
+  if (log.yesterday_school) { score += 1; reasons.push('asunto del cole pendiente'); }
+  let level = 'bajo';
+  if (score >= 5) level = 'alto';
+  else if (score >= 2) level = 'medio';
+  return { level, reasons: reasons.join(', '), score };
+}
+
+function computeQuickInsight(p) {
+  if (p.episodes.length < 5) return null;
+  // Hora más frecuente
+  const hours = {};
+  p.episodes.forEach(e => {
+    const h = new Date(e.datetime).getHours();
+    const slot = Math.floor(h / 3);
+    hours[slot] = (hours[slot] || 0) + 1;
+  });
+  const slotNames = ['00–03h','03–06h','06–09h','09–12h','12–15h','15–18h','18–21h','21–24h'];
+  const topSlot = Object.entries(hours).sort((a,b) => b[1] - a[1])[0];
+
+  // Lugar más frecuente
+  const locs = {};
+  p.episodes.forEach(e => { if (e.location) locs[e.location] = (locs[e.location] || 0) + 1; });
+  const topLoc = Object.entries(locs).sort((a,b) => b[1] - a[1])[0];
+
+  let parts = [];
+  if (topSlot && topSlot[1] >= 3) {
+    const pct = Math.round(topSlot[1] / p.episodes.length * 100);
+    parts.push(`<strong>${pct}%</strong> de los episodios ocurren entre las <strong>${slotNames[topSlot[0]]}</strong>`);
+  }
+  if (topLoc && topLoc[1] >= 3) {
+    const pct = Math.round(topLoc[1] / p.episodes.length * 100);
+    parts.push(`<strong>${pct}%</strong> en <strong>${U.esc(topLoc[0])}</strong>`);
+  }
+  if (parts.length === 0) return null;
+  return parts.join(' · ') + '. Continúa observando para confirmar el patrón.';
+}
+
+/* ============================================================
+   6. VISTA: BITÁCORA (lista cronológica)
+   ============================================================ */
+
+let DIARY_FILTER = 'all';
+
+function renderDiary(p) {
+  if (!p.situations) p.situations = [];
+  // Combina todos los registros
+  let entries = [
+    ...p.episodes.map(e => ({ ...e, type: 'episode' })),
+    ...p.nearMisses.map(e => ({ ...e, type: 'near' })),
+    ...p.situations.map(e => ({ ...e, type: 'situation' })),
+    ...p.goodDays.map(e => ({ ...e, type: 'good' })),
+    ...p.dailyLogs.map(l => ({ ...l, type: 'daily', datetime: l.date + 'T23:59:00' })),
+  ];
+
+  if (DIARY_FILTER !== 'all') {
+    entries = entries.filter(e => e.type === DIARY_FILTER);
+  }
+
+  entries.sort((a,b) => (b.datetime || b.date).localeCompare(a.datetime || a.date));
+
+  const totalAll = p.episodes.length + p.nearMisses.length + p.situations.length + p.goodDays.length + p.dailyLogs.length;
+
+  let html = '<h1>Bitácora</h1>';
+  html += `<p style="font-size:0.9rem; color:var(--ink-mute); margin: 4px 0 14px;">Cronología de todos los registros. Pulsa cualquier entrada para ver detalle o editar.</p>`;
+
+  // Filtros
+  html += `<div class="chip-grid" style="margin-bottom:12px;">
+    <span class="chip ${DIARY_FILTER==='all'?'active':''}" onclick="setDiaryFilter('all')">Todo (${totalAll})</span>
+    <span class="chip ${DIARY_FILTER==='episode'?'active':''}" onclick="setDiaryFilter('episode')">Episodios (${p.episodes.length})</span>
+    <span class="chip ${DIARY_FILTER==='near'?'active':''}" onclick="setDiaryFilter('near')">Casi-ep. (${p.nearMisses.length})</span>
+    <span class="chip ${DIARY_FILTER==='situation'?'active':''}" onclick="setDiaryFilter('situation')">Situaciones (${p.situations.length})</span>
+    <span class="chip ${DIARY_FILTER==='good'?'active':''}" onclick="setDiaryFilter('good')">Días tranquilos (${p.goodDays.length})</span>
+    <span class="chip ${DIARY_FILTER==='daily'?'active':''}" onclick="setDiaryFilter('daily')">Diario (${p.dailyLogs.length})</span>
+  </div>`;
+
+  if (entries.length === 0) {
+    html += `<div class="empty-state">
+      <h3>Aún no hay entradas</h3>
+      <p>Comienza registrando un episodio o el check-in del día. Cada entrada que añadas afina la mirada.</p>
+    </div>`;
+    return html;
+  }
+
+  html += '<div class="entry-list">';
+  entries.forEach(e => {
+    html += renderEntry(e);
+  });
+  html += '</div>';
+
+  return html;
+}
+
+function setDiaryFilter(f) { DIARY_FILTER = f; render(); }
+
+function renderEntry(e) {
+  if (e.type === 'episode') {
+    const intensityBadge = `b-${e.intensity || 3}`;
+    const tags = [];
+    (e.sensorial || []).forEach(t => tags.push(U.catLabel('sensorial', t)));
+    (e.demanda || []).forEach(t => tags.push(U.catLabel('demanda', t)));
+    let typeBadge = '';
+    if (e.episode_type === 'instrumental') typeBadge = '<span class="badge b-instr">Llamada</span>';
+    else if (e.episode_type === 'mixed') typeBadge = '<span class="badge b-mixed">Mixto</span>';
+    else if (e.episode_type === 'overload') typeBadge = '<span class="badge b-over">Desbord.</span>';
+    return `<div class="entry" onclick="openEpisodeForm('${e.id}')">
+      <div class="entry-h">
+        <span class="when">${U.fmtDateTime(e.datetime)}</span>
+        <span style="display:flex; gap:5px;">
+          ${typeBadge}
+          <span class="badge ${intensityBadge}">Ep. ${e.intensity || '?'}/5</span>
+        </span>
+      </div>
+      ${e.location ? `<div class="body"><strong>${U.esc(e.location)}</strong>${e.activity ? ' · ' + U.esc(e.activity) : ''}</div>` : ''}
+      ${e.notes ? `<div class="body" style="color:var(--ink-soft); font-size:0.85rem;">${U.esc(e.notes.substring(0, 140))}${e.notes.length > 140 ? '…' : ''}</div>` : ''}
+      ${tags.length ? `<div class="tags">${tags.slice(0,4).map(t => `<span class="tag">${U.esc(t)}</span>`).join('')}${tags.length > 4 ? `<span class="tag">+${tags.length-4}</span>` : ''}</div>` : ''}
+    </div>`;
+  }
+  if (e.type === 'near') {
+    return `<div class="entry" onclick="openNearMissForm('${e.id}')">
+      <div class="entry-h">
+        <span class="when">${U.fmtDateTime(e.datetime)}</span>
+        <span class="badge b-near">Casi-episodio</span>
+      </div>
+      ${e.location ? `<div class="body"><strong>${U.esc(e.location)}</strong></div>` : ''}
+      ${e.notes ? `<div class="body" style="color:var(--ink-soft); font-size:0.85rem;">${U.esc(e.notes.substring(0, 140))}</div>` : ''}
+      ${e.helped && e.helped.length ? `<div class="tags">${e.helped.slice(0,3).map(t => `<span class="tag">${U.esc(U.catLabel('ayuda', t))}</span>`).join('')}</div>` : ''}
+    </div>`;
+  }
+  if (e.type === 'situation') {
+    const types = (e.types || []).map(t => U.catLabel('situaciones', t));
+    const workedBadge = e.worked === 'yes' ? '<span class="badge b-good">Funcionó</span>' :
+                       e.worked === 'no' ? '<span class="badge b-3">Escaló</span>' :
+                       e.worked === 'partial' ? '<span class="badge b-day">A medias</span>' : '';
+    return `<div class="entry" onclick="openSituationForm('${e.id}')">
+      <div class="entry-h">
+        <span class="when">${U.fmtDateTime(e.datetime)}</span>
+        <span style="display:flex; gap:5px;">
+          ${workedBadge}
+          <span class="badge b-sit">Situación</span>
+        </span>
+      </div>
+      ${e.location ? `<div class="body"><strong>${U.esc(e.location)}</strong>${e.context ? ' · ' + U.esc(e.context) : ''}</div>` : ''}
+      ${e.description ? `<div class="body" style="color:var(--ink-soft); font-size:0.85rem;">${U.esc(e.description.substring(0, 140))}${e.description.length > 140 ? '…' : ''}</div>` : ''}
+      ${types.length ? `<div class="tags">${types.slice(0,3).map(t => `<span class="tag">${U.esc(t)}</span>`).join('')}${types.length > 3 ? `<span class="tag">+${types.length-3}</span>` : ''}</div>` : ''}
+    </div>`;
+  }
+  if (e.type === 'good') {
+    return `<div class="entry" onclick="openGoodDayForm('${e.id}')">
+      <div class="entry-h">
+        <span class="when">${U.fmtDateTime(e.datetime)}</span>
+        <span class="badge b-good">Día tranquilo</span>
+      </div>
+      ${e.notes ? `<div class="body" style="font-size:0.85rem;">${U.esc(e.notes.substring(0, 200))}</div>` : ''}
+    </div>`;
+  }
+  if (e.type === 'daily') {
+    return `<div class="entry" onclick="openDailyCheckIn('${e.date}')">
+      <div class="entry-h">
+        <span class="when">${U.fmtDate(e.date)}</span>
+        <span class="badge b-day">Check-in</span>
+      </div>
+      <div class="body" style="font-size:0.85rem;">${describeDailyLog(e)}</div>
+    </div>`;
+  }
+  return '';
+}
+
+
+/* ============================================================
+   7. VISTA: PATRONES — Análisis y visualizaciones
+   ============================================================ */
+
+function renderPatterns(p) {
+  if (p.episodes.length < 3) {
+    return `<h1>Patrones</h1>
+    <div class="empty-state">
+      <h3>Aún no hay datos suficientes</h3>
+      <p>Los patrones empiezan a emerger a partir de unos 5 episodios registrados. Tienes ${p.episodes.length}. Sigue observando &mdash; cada registro afina la lectura.</p>
+    </div>`;
+  }
+
+  let html = '<h1>Patrones</h1>';
+  html += '<p style="font-size:0.9rem; color:var(--ink-mute); margin:4px 0 18px;">Lectura descriptiva de los datos. No son diagnósticos: son frecuencias observadas. Léelas con la misma mirada con la que un antropólogo lee sus notas de campo.</p>';
+
+  // Botón imprimir
+  html += `<div style="margin-bottom:18px;">
+    <button class="btn ghost full" onclick="printReport()">Generar informe imprimible</button>
+  </div>`;
+
+  // Naturaleza de los episodios (desbordamiento vs llamada vs incierto)
+  html += '<div class="section-h">Naturaleza de los episodios</div>';
+  html += renderEpisodeTypeBreakdown(p);
+
+  // Mapa de calor día × franja
+  html += '<div class="section-h">Mapa de calor · día × franja horaria</div>';
+  html += renderHeatmap(p);
+
+  // Top desencadenantes
+  html += '<div class="section-h">Antecedentes más frecuentes</div>';
+  html += renderTopTriggers(p);
+
+  // Lugares
+  html += '<div class="section-h">Lugares más frecuentes</div>';
+  html += renderTopLocations(p);
+
+  // Setting events correlación
+  html += '<div class="section-h">Correlación con setting events</div>';
+  html += renderSettingEventCorrelation(p);
+
+  // Tasa de aviso previo
+  html += '<div class="section-h">Carácter del aviso previo</div>';
+  html += renderPhaseDetection(p);
+
+  // Combinaciones de desencadenantes
+  html += '<div class="section-h">Co-ocurrencias</div>';
+  html += renderCoOccurrence(p);
+
+  // Estrategias
+  html += '<div class="section-h">Estrategias que funcionan</div>';
+  html += renderEffectiveStrategies(p);
+
+  // Tendencia
+  html += '<div class="section-h">Evolución por semanas</div>';
+  html += renderWeeklyTrend(p);
+
+  return html;
+}
+
+function afterPatternsRender(p) {
+  // Espacio para inicializar gráficas SVG si es necesario tras el render
+}
+
+function renderEpisodeTypeBreakdown(p) {
+  const counts = { overload: 0, instrumental: 0, mixed: 0, unset: 0 };
+  p.episodes.forEach(e => {
+    if (e.episode_type === 'overload') counts.overload++;
+    else if (e.episode_type === 'instrumental') counts.instrumental++;
+    else if (e.episode_type === 'mixed') counts.mixed++;
+    else counts.unset++;
+  });
+  const total = p.episodes.length;
+  const labels = {
+    overload: { name: 'Desbordamiento', color: 'var(--slate)', desc: 'sobrecarga involuntaria' },
+    instrumental: { name: 'Llamada de atención', color: 'var(--ink-mute)', desc: 'comportamiento con objetivo' },
+    mixed: { name: 'Incierto / mixto', color: 'var(--amber)', desc: 'sin clasificación clara' },
+    unset: { name: 'Sin clasificar', color: 'var(--line)', desc: 'campo no rellenado' },
+  };
+
+  let html = '<div class="card">';
+  html += `<p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:14px;">La distinción es funcional. Los desbordamientos responden a sobrecarga &mdash; los antecedentes sensoriales y los setting events son sus disparadores reales. Las llamadas de atención son comportamiento normal con un objetivo concreto, y se rigen por otra lógica (refuerzo). <strong>Mezclarlos en el análisis de patrones contamina la lectura</strong>.</p>`;
+
+  // Barra apilada visual
+  if (total > 0) {
+    html += '<div style="display:flex; height:32px; border-radius:8px; overflow:hidden; margin-bottom:10px; background:var(--paper-2);">';
+    ['overload','instrumental','mixed','unset'].forEach(k => {
+      const v = counts[k];
+      if (v === 0) return;
+      const pct = Math.round(v / total * 100);
+      const fontColor = (k === 'unset') ? 'var(--ink-soft)' : 'white';
+      html += `<div style="background:${labels[k].color}; width:${pct}%; display:flex; align-items:center; justify-content:center; color:${fontColor}; font-size:0.78rem; font-weight:600;" title="${labels[k].name}: ${v}">${pct >= 8 ? pct + '%' : ''}</div>`;
+    });
+    html += '</div>';
+  }
+
+  // Leyenda
+  html += '<div style="font-size:0.85rem;">';
+  ['overload','instrumental','mixed','unset'].forEach(k => {
+    const v = counts[k];
+    if (v === 0) return;
+    html += `<div style="display:flex; align-items:center; gap:10px; padding:5px 0;">
+      <span style="width:14px; height:14px; border-radius:3px; background:${labels[k].color}; flex:none;"></span>
+      <span style="flex:1;"><strong>${labels[k].name}</strong> <span style="color:var(--ink-mute);">· ${labels[k].desc}</span></span>
+      <span style="color:var(--ink-soft); font-weight:600;">${v}</span>
+    </div>`;
+  });
+  html += '</div>';
+
+  if (counts.unset > total / 2 && total >= 5) {
+    html += `<p style="font-size:0.82rem; color:var(--amber); margin-top:10px; padding-top:10px; border-top:1px solid var(--line-soft);">Más de la mitad de los episodios están sin clasificar. Cuando puedas, edita los registros antiguos y marca su naturaleza &mdash; afina mucho la lectura del resto de patrones.</p>`;
+  }
+  if (counts.instrumental > 0 && counts.overload > 0) {
+    const ovPct = Math.round(counts.overload / (counts.overload + counts.instrumental) * 100);
+    html += `<p style="font-size:0.82rem; color:var(--ink-soft); margin-top:10px; padding-top:10px; border-top:1px solid var(--line-soft);">De los episodios clasificados, <strong>${ovPct}%</strong> son desbordamientos. El resto de gráficas siguientes incluye <em>todos</em> los episodios; si quieres ver patrones más limpios de sobrecarga, los desbordamientos son los que mejor responden a antecedentes sensoriales y setting events.</p>`;
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function renderHeatmap(p) {
+  // 7 días × 4 franjas (mañana/mediodía/tarde/noche)
+  const slots = ['00–06h','06–12h','12–18h','18–24h'];
+  const days = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  const grid = Array(7).fill(null).map(() => Array(4).fill(0));
+  let max = 0;
+  p.episodes.forEach(e => {
+    const d = new Date(e.datetime);
+    const wd = (d.getDay() + 6) % 7; // Lun=0
+    const slot = Math.floor(d.getHours() / 6);
+    grid[wd][slot]++;
+    if (grid[wd][slot] > max) max = grid[wd][slot];
+  });
+
+  let html = '<div class="card"><div class="heatmap" style="grid-template-columns: 50px repeat(4, 1fr);">';
+  html += '<div class="h-corner"></div>';
+  slots.forEach(s => html += `<div class="h-col">${s}</div>`);
+  for (let i = 0; i < 7; i++) {
+    html += `<div class="h-row">${days[i]}</div>`;
+    for (let j = 0; j < 4; j++) {
+      const v = grid[i][j];
+      const intensity = max ? v / max : 0;
+      // Interpolate from paper-2 (#efeae0) to terracota (#a85a32)
+      const r = Math.round(239 + (168 - 239) * intensity);
+      const g = Math.round(234 + (90 - 234) * intensity);
+      const b = Math.round(224 + (50 - 224) * intensity);
+      const color = v > 0 ? `rgb(${r},${g},${b})` : 'var(--paper-2)';
+      const txtColor = intensity > 0.5 ? 'white' : 'var(--ink)';
+      html += `<div class="h-cell" data-count="${v}" style="background:${color}; color:${txtColor};">${v || ''}</div>`;
+    }
+  }
+  html += '</div>';
+  // Top franja
+  let topDay = -1, topSlot = -1, topVal = 0;
+  for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) {
+    if (grid[i][j] > topVal) { topVal = grid[i][j]; topDay = i; topSlot = j; }
+  }
+  if (topVal >= 2) {
+    html += `<p style="font-size:0.85rem; margin-top:10px; color:var(--ink-soft);">Concentración mayor: <strong>${days[topDay]} · ${slots[topSlot]}</strong> (${topVal} ${U.pluralize(topVal,'episodio','episodios')}).</p>`;
+  } else {
+    html += `<p style="font-size:0.85rem; margin-top:10px; color:var(--ink-mute);">Distribución sin un foco temporal claro todavía.</p>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderTopTriggers(p) {
+  const counts = {};
+  ['sensorial','demanda'].forEach(cat => {
+    p.episodes.forEach(e => {
+      (e[cat] || []).forEach(t => {
+        const key = cat + ':' + t;
+        counts[key] = (counts[key] || 0) + 1;
+      });
+    });
+  });
+  const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 10);
+  if (sorted.length === 0) {
+    return '<div class="card"><p style="font-size:0.85rem; color:var(--ink-mute);">Aún no hay desencadenantes registrados.</p></div>';
+  }
+  const max = sorted[0][1];
+  let html = '<div class="card"><div class="bar-chart">';
+  sorted.forEach(([key, count]) => {
+    const [cat, id] = key.split(':');
+    const label = U.catLabel(cat, id);
+    const pct = Math.round(count / p.episodes.length * 100);
+    const w = Math.max(15, count / max * 100);
+    const cls = cat === 'sensorial' ? 'terracota' : '';
+    html += `<div class="bar-row">
+      <div class="bar-label">${U.esc(label)}</div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${w}%">${pct}%</div></div>
+      <div class="bar-count">${count}</div>
+    </div>`;
+  });
+  html += '</div>';
+  html += `<p style="font-size:0.78rem; color:var(--ink-mute); margin-top:8px;">Sensoriales en granate · de demanda/social en pizarra. Porcentaje sobre total de ${p.episodes.length} episodios.</p>`;
+  html += '</div>';
+  return html;
+}
+
+function renderTopLocations(p) {
+  const locs = {};
+  p.episodes.forEach(e => { if (e.location) locs[e.location] = (locs[e.location] || 0) + 1; });
+  const sorted = Object.entries(locs).sort((a,b) => b[1] - a[1]).slice(0, 8);
+  if (sorted.length === 0) return '<div class="card"><p style="color:var(--ink-mute);">Sin lugares registrados.</p></div>';
+  const max = sorted[0][1];
+  let html = '<div class="card"><div class="bar-chart">';
+  sorted.forEach(([loc, count]) => {
+    const pct = Math.round(count / p.episodes.length * 100);
+    const w = Math.max(15, count / max * 100);
+    html += `<div class="bar-row">
+      <div class="bar-label">${U.esc(loc)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%">${pct}%</div></div>
+      <div class="bar-count">${count}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function renderSettingEventCorrelation(p) {
+  // Para cada episodio, busca el daily log de ese día (o el día anterior si la hora es < 12h)
+  const correlations = {
+    poor_sleep: { events: 0, episodes: 0, label: 'Sueño escaso (<7h)' },
+    bad_sleep_q: { events: 0, episodes: 0, label: 'Mala calidad de sueño' },
+    low_mood: { events: 0, episodes: 0, label: 'Ánimo bajo al despertar' },
+    low_appetite: { events: 0, episodes: 0, label: 'Poco apetito' },
+    illness: { events: 0, episodes: 0, label: 'Enfermedad / malestar' },
+    routine: { events: 0, episodes: 0, label: 'Cambio de rutina' },
+    medication: { events: 0, episodes: 0, label: 'Cambio de medicación' },
+  };
+  // Cuenta días con cada condición
+  p.dailyLogs.forEach(l => {
+    if (l.sleep_hours && l.sleep_hours < 7) correlations.poor_sleep.events++;
+    if (l.sleep_quality && l.sleep_quality <= 2) correlations.bad_sleep_q.events++;
+    if (l.morning_mood && l.morning_mood <= 2) correlations.low_mood.events++;
+    if (l.appetite && l.appetite <= 2) correlations.low_appetite.events++;
+    if (l.illness) correlations.illness.events++;
+    if (l.routine_change) correlations.routine.events++;
+    if (l.medication_change) correlations.medication.events++;
+  });
+
+  // Cuenta episodios que ocurren en días con esas condiciones
+  let matchedEpisodes = 0;
+  p.episodes.forEach(e => {
+    const epDate = e.datetime.substring(0, 10);
+    const log = p.dailyLogs.find(l => l.date === epDate);
+    if (!log) return;
+    matchedEpisodes++;
+    if (log.sleep_hours && log.sleep_hours < 7) correlations.poor_sleep.episodes++;
+    if (log.sleep_quality && log.sleep_quality <= 2) correlations.bad_sleep_q.episodes++;
+    if (log.morning_mood && log.morning_mood <= 2) correlations.low_mood.episodes++;
+    if (log.appetite && log.appetite <= 2) correlations.low_appetite.episodes++;
+    if (log.illness) correlations.illness.episodes++;
+    if (log.routine_change) correlations.routine.episodes++;
+    if (log.medication_change) correlations.medication.episodes++;
+  });
+
+  if (matchedEpisodes === 0 || p.dailyLogs.length < 5) {
+    return `<div class="card">
+      <p style="font-size:0.9rem; color:var(--ink-soft);">Para calcular correlaciones con setting events necesito al menos 5 check-ins diarios y algún episodio en esos días. Llevas ${p.dailyLogs.length} ${U.pluralize(p.dailyLogs.length,'check-in','check-ins')} y ${matchedEpisodes} ${U.pluralize(matchedEpisodes,'episodio cruzable','episodios cruzables')}.</p>
+      <p style="font-size:0.85rem; color:var(--ink-mute); margin-top:6px;">El check-in diario es la pieza más infravalorada del registro: sin él no se puede ver por qué algunos días el mismo estímulo desborda y otros no.</p>
+    </div>`;
+  }
+
+  // Calcula tasa: % de episodios que ocurren en días con la condición
+  const items = Object.values(correlations)
+    .filter(c => c.events > 0)
+    .map(c => ({
+      ...c,
+      rate: Math.round(c.episodes / matchedEpisodes * 100),
+      baseRate: Math.round(c.events / p.dailyLogs.length * 100),
+    }))
+    .sort((a, b) => (b.rate - b.baseRate) - (a.rate - a.baseRate));
+
+  if (items.length === 0) {
+    return '<div class="card"><p>No hay setting events registrados con datos suficientes.</p></div>';
+  }
+
+  let html = '<div class="card">';
+  html += `<p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px;">De ${matchedEpisodes} episodios con check-in del día disponible, el porcentaje que ocurrió en días con cada condición. La columna de la derecha es la tasa basal (frecuencia de la condición en general). Diferencia significativa = posible correlación.</p>`;
+  html += '<div class="bar-chart">';
+  items.forEach(c => {
+    const diff = c.rate - c.baseRate;
+    const cls = diff > 15 ? 'terracota' : (diff > 0 ? 'amber' : 'sage');
+    html += `<div class="bar-row">
+      <div class="bar-label">${U.esc(c.label)}</div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.max(15, c.rate)}%">${c.rate}%</div></div>
+      <div class="bar-count">vs ${c.baseRate}%</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function renderPhaseDetection(p) {
+  const counts = { claro: 0, corto: 0, tardio: 0, sin_aviso: 0, no_presente: 0 };
+  p.episodes.forEach(e => { if (e.phase_caught && counts[e.phase_caught] !== undefined) counts[e.phase_caught]++; });
+  const total = Object.values(counts).reduce((a,b) => a+b, 0);
+  if (total === 0) return '<div class="card"><p style="color:var(--ink-mute);">Aún no hay datos sobre tipo de aviso.</p></div>';
+
+  const labels = {
+    claro: 'Aviso con tiempo',
+    corto: 'Aviso breve',
+    tardio: 'Lo vi tarde',
+    sin_aviso: 'Sin aviso visible',
+    no_presente: 'No presente al inicio',
+  };
+  const colors = { claro: 'sage', corto: 'sage', tardio: 'amber', sin_aviso: 'terracota', no_presente: '' };
+
+  const observable = total - counts.no_presente;
+  const sinAvisoPct = observable > 0 ? Math.round(counts.sin_aviso / observable * 100) : 0;
+  const conAvisoPct = observable > 0 ? Math.round((counts.claro + counts.corto) / observable * 100) : 0;
+
+  let html = '<div class="card">';
+  html += `<p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px;">Carácter del aviso previo en cada episodio. <strong>No es una calificación del observador</strong>: es información sobre la fenomenología del perfil.</p>`;
+  html += '<div class="bar-chart">';
+  Object.entries(counts).forEach(([k, v]) => {
+    if (v === 0) return;
+    const pct = Math.round(v / total * 100);
+    html += `<div class="bar-row">
+      <div class="bar-label">${labels[k]}</div>
+      <div class="bar-track"><div class="bar-fill ${colors[k]}" style="width:${Math.max(15, pct)}%">${pct}%</div></div>
+      <div class="bar-count">${v}</div>
+    </div>`;
+  });
+  html += '</div>';
+
+  if (observable >= 5) {
+    if (sinAvisoPct >= 50) {
+      html += `<div style="margin-top:14px; padding:12px; background:var(--paper-2); border-radius:8px; font-size:0.85rem; color:var(--ink-soft); line-height:1.5;">
+        <strong>Lectura:</strong> en este perfil predominan los episodios sin aviso externo visible. Es coherente con perfiles de bajas necesidades de apoyo, señales muy sutiles o <span class="gloss" onclick="showGloss('masking')">masking</span> (suprimir las señales para encajar). El foco útil del registro pasa entonces a los <span class="gloss" onclick="showGloss('setting_event')">setting events</span>: las condiciones acumuladas durante horas o días que predisponen al desbordamiento aunque no haya señal externa previa.
+      </div>`;
+    } else if (conAvisoPct >= 60) {
+      html += `<div style="margin-top:14px; padding:12px; background:var(--sage-soft); border-radius:8px; font-size:0.85rem; color:var(--ink-soft); line-height:1.5;">
+        <strong>Lectura:</strong> en la mayoría de episodios hay aviso detectable. La ventana de intervención está disponible &mdash; revisa qué señales tempranas se repiten y qué estrategias funcionan en la sección de "Estrategias que funcionan".
+      </div>`;
+    }
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderCoOccurrence(p) {
+  // Pares de antecedentes (sensorial + demanda) que aparecen juntos
+  const pairs = {};
+  p.episodes.forEach(e => {
+    const all = [
+      ...(e.sensorial || []).map(s => 'sensorial:' + s),
+      ...(e.demanda || []).map(s => 'demanda:' + s),
+    ];
+    for (let i = 0; i < all.length; i++) {
+      for (let j = i + 1; j < all.length; j++) {
+        const key = [all[i], all[j]].sort().join(' + ');
+        pairs[key] = (pairs[key] || 0) + 1;
+      }
+    }
+  });
+  const sorted = Object.entries(pairs).filter(([_, v]) => v >= 2).sort((a,b) => b[1] - a[1]).slice(0, 6);
+  if (sorted.length === 0) {
+    return '<div class="card"><p style="font-size:0.9rem; color:var(--ink-mute);">Aún no hay combinaciones recurrentes de desencadenantes (mínimo 2 apariciones).</p></div>';
+  }
+  let html = '<div class="card"><p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:10px;">Pares de antecedentes que han aparecido juntos en al menos 2 episodios. La sobrecarga rara vez tiene una sola causa.</p>';
+  html += '<div class="bar-chart">';
+  sorted.forEach(([key, count]) => {
+    const labels = key.split(' + ').map(k => {
+      const [cat, id] = k.split(':');
+      return U.catLabel(cat, id);
+    });
+    html += `<div class="bar-row">
+      <div class="bar-label" style="flex-basis:60%;">${U.esc(labels.join(' + '))}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(15, count * 20)}%">${count}</div></div>
+    </div>`;
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function renderEffectiveStrategies(p) {
+  // Funciona si: aparece en "ayuda" de episodios o casi-episodios
+  const effective = {};
+  p.episodes.forEach(e => {
+    (e.helped || []).forEach(t => {
+      effective[t] = effective[t] || { count: 0, intensities: [], near: 0 };
+      effective[t].count++;
+      if (e.intensity) effective[t].intensities.push(e.intensity);
+    });
+  });
+  p.nearMisses.forEach(e => {
+    (e.helped || []).forEach(t => {
+      effective[t] = effective[t] || { count: 0, intensities: [], near: 0 };
+      effective[t].near++;
+    });
+  });
+
+  const items = Object.entries(effective).map(([k, v]) => ({
+    id: k, ...v, total: v.count + v.near,
+    label: U.catLabel('ayuda', k),
+  })).sort((a, b) => b.total - a.total).slice(0, 10);
+
+  if (items.length === 0) {
+    return '<div class="card"><p style="color:var(--ink-mute); font-size:0.9rem;">Aún no hay estrategias registradas como eficaces. Cuando registres un episodio o casi-episodio, marca qué cosas ayudaron.</p></div>';
+  }
+
+  let html = '<div class="card"><div class="bar-chart">';
+  items.forEach(it => {
+    const w = Math.max(15, it.total * 15);
+    html += `<div class="bar-row">
+      <div class="bar-label">${U.esc(it.label)}</div>
+      <div class="bar-track"><div class="bar-fill sage" style="width:${Math.min(100, w)}%">${it.total}</div></div>
+      <div class="bar-count">${it.near > 0 ? it.near + ' c-e' : ''}</div>
+    </div>`;
+  });
+  html += '</div>';
+  html += '<p style="font-size:0.78rem; color:var(--ink-mute); margin-top:8px;">"c-e" = veces que la estrategia ayudó a desactivar un casi-episodio. Las estrategias que funcionan en preludio son las más valiosas.</p>';
+  html += '</div>';
+  return html;
+}
+
+function renderWeeklyTrend(p) {
+  // Episodios por semana (últimas 8 semanas)
+  const weeks = {};
+  const now = new Date();
+  for (let i = 7; i >= 0; i--) {
+    const d = new Date(now); d.setDate(d.getDate() - i * 7);
+    const key = getWeekKey(d);
+    weeks[key] = 0;
+  }
+  p.episodes.forEach(e => {
+    const k = getWeekKey(new Date(e.datetime));
+    if (weeks[k] !== undefined) weeks[k]++;
+  });
+  const keys = Object.keys(weeks);
+  const max = Math.max(1, ...Object.values(weeks));
+
+  let html = '<div class="card">';
+  html += '<p style="font-size:0.85rem; color:var(--ink-soft); margin-bottom:12px;">Episodios por semana en las últimas 8 semanas. Útil para ver si la frecuencia disminuye a medida que se ajustan las estrategias.</p>';
+  html += '<div style="display:flex; align-items:flex-end; gap:6px; height:120px; padding: 8px 0;">';
+  keys.forEach(k => {
+    const v = weeks[k];
+    const h = (v / max * 100);
+    html += `<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;">
+      <div style="font-size:0.7rem; color:var(--ink-mute);">${v}</div>
+      <div style="width:100%; background:var(--slate); border-radius:3px 3px 0 0; height:${Math.max(3, h)}%; min-height:3px;"></div>
+      <div style="font-size:0.65rem; color:var(--ink-mute); white-space:nowrap;">${k.split('-W')[1]}</div>
+    </div>`;
+  });
+  html += '</div>';
+  // Tendencia
+  const recent4 = keys.slice(-4).reduce((s,k) => s + weeks[k], 0);
+  const previous4 = keys.slice(0, 4).reduce((s,k) => s + weeks[k], 0);
+  if (previous4 > 0 || recent4 > 0) {
+    const diff = recent4 - previous4;
+    const text = diff < 0 ? `Tendencia descendente: ${recent4} en últimas 4 semanas vs ${previous4} en las 4 anteriores.` :
+                 diff > 0 ? `Tendencia ascendente: ${recent4} vs ${previous4}.` :
+                 `Estable: ${recent4} en ambos periodos.`;
+    html += `<p style="font-size:0.85rem; color:var(--ink-soft); margin-top:8px;">${text}</p>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function getWeekKey(d) {
+  // Devuelve YYYY-Wnn
+  const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  date.setUTCDate(date.getUTCDate() + 4 - (date.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  const wk = Math.ceil(((date - yearStart) / 86400000 + 1) / 7);
+  return date.getUTCFullYear() + '-W' + String(wk).padStart(2,'0');
+}
+
+
+/* ============================================================
+   8. VISTA: SABER — Información científica y glosario
+   ============================================================ */
+
+const GLOSS = {
+  setting_event: {
+    titulo: 'Setting event (desencadenante lento)',
+    cuerpo: `Condición distal que predispone al niño a responder de forma desbordada ante un antecedente que en otras circunstancias toleraría. No dispara la conducta por sí solo, pero <em>amplifica</em> la aversión del antecedente. Ejemplos validados: mala calidad de sueño, fatiga, hambre, dolor, enfermedad subclínica (otitis, reflujo, estreñimiento), cambios de medicación, ruptura de rutina, conflicto previo, mal humor de base. Concepto formalizado en la literatura por Carr y colaboradores como ampliación del modelo ABC clásico.`,
+  },
+  antecedente: {
+    titulo: 'Antecedente (desencadenante rápido)',
+    cuerpo: `Evento inmediatamente previo a la conducta. A diferencia del setting event, ocurre en los segundos o minutos anteriores. Puede ser sensorial (luz, ruido, textura), de demanda (transición, negativa, orden) o social (interacción, mirada fija). Registrarlo es la mitad del trabajo: la otra mitad es registrar las consecuencias.`,
+  },
+  rumbling: {
+    titulo: 'Preludio (rumbling stage)',
+    cuerpo: `Primera fase del episodio según el modelo de Myles &amp; Southwick (1999). El niño muestra señales sutiles de desregulación que pasan inadvertidas: paseo, tensión muscular, preguntas repetidas, retraimiento, aumento de stimming. <strong>Es la ventana crítica para intervenir</strong>: una vez se entra en escalada o pico, la corteza prefrontal pierde el control frente a la amígdala y la intervención verbal deja de ser eficaz.`,
+  },
+  meltdown: {
+    titulo: 'Meltdown vs rabieta',
+    cuerpo: `No es un matiz semántico: es una distinción funcional con implicaciones clínicas. <strong>Rabieta o llamada de atención</strong>: tiene un objetivo (obtener algo, evitar algo), busca audiencia, cesa cuando se obtiene el objetivo o se ignora consistentemente. <strong>Desbordamiento (meltdown)</strong>: respuesta involuntaria a sobrecarga (sensorial, emocional o cognitiva), no busca audiencia, no cesa por ignorar ni por ceder, y suele dejar agotamiento posterior. La intervención correcta es radicalmente distinta.<br><br>En el formulario de episodio puedes marcar la naturaleza de cada uno (apartado <em>Naturaleza del episodio</em>) y los indicadores observables que usaste para distinguirlo. Si los mezclas en el análisis, los antecedentes sensoriales aparecen diluidos y los patrones se vuelven menos legibles.`,
+  },
+  interocepcion: {
+    titulo: 'Interocepción',
+    cuerpo: `Percepción de las señales internas del cuerpo: hambre, sed, ganas de orinar, fatiga, dolor, ritmo cardíaco. Hay literatura que documenta diferencias de procesamiento interoceptivo en TEA &mdash;tanto hipersensibilidad como hiposensibilidad&mdash;. En la práctica, esto significa que un niño puede no detectar que tiene hambre, frío o necesita ir al baño hasta que el malestar interno alcanza un umbral crítico que se manifiesta como conducta desbordada. Este es uno de los desencadenantes más infradetectados.`,
+  },
+  sobrecarga_sensorial: {
+    titulo: 'Sobrecarga sensorial',
+    cuerpo: `Entre el 94% y 96% de las personas autistas reportan diferencias en procesamiento sensorial (criterio incorporado al DSM-5 en 2013). El cerebro no filtra automáticamente los estímulos irrelevantes: oye, ve, siente y huele todo a la vez, a intensidad completa. Cuando se acumulan, llega el umbral de desbordamiento. Las luces fluorescentes, los espacios con eco, la mezcla de olores, las texturas de ropa o la aglomeración son los ejemplos más documentados.`,
+  },
+  fluorescente: {
+    titulo: 'Iluminación fluorescente',
+    cuerpo: `Los tubos fluorescentes parpadean a la frecuencia de la red eléctrica (50 Hz en España, 100 ciclos por segundo de variación de brillo). La mayoría de cerebros lo procesan como luz continua. Algunas personas autistas perciben el parpadeo de forma consciente o subliminar, lo que produce fatiga visual, cefalea y, con exposición prolongada, desbordamiento. Sustituir por LED de calidad o luz natural es una intervención sencilla y a menudo subestimada.`,
+  },
+  stimming: {
+    titulo: 'Stimming',
+    cuerpo: `Conductas autoestimulatorias: balancearse, aletear las manos, repetir sonidos, girar objetos. Función adaptativa principal: regulación sensorial y emocional. <strong>No deben suprimirse rutinariamente</strong>; impedirlo puede precipitar la sobrecarga que se intentaba prevenir. El aumento del stimming habitual suele ser una señal temprana de desregulación.`,
+  },
+  fba: {
+    titulo: 'Análisis funcional de la conducta',
+    cuerpo: `Functional Behavior Assessment (FBA): metodología sistemática para identificar la función que cumple una conducta (escapar de demanda, obtener atención, autorregular sensorialmente, comunicar). Identificar la función es lo que permite diseñar una intervención eficaz, en vez de solo suprimir el síntoma.`,
+  },
+  masking: {
+    titulo: 'Masking (camuflaje)',
+    cuerpo: `Conjunto de estrategias conscientes o inconscientes mediante las cuales una persona autista &mdash;particularmente en perfiles con bajas necesidades de apoyo&mdash; suprime sus respuestas naturales para encajar socialmente: oculta el stimming, fuerza el contacto visual, imita expresiones, contiene la frustración. El coste cognitivo y emocional es alto. Una de sus consecuencias más documentadas es el "estallido de retorno": el niño aguanta toda la jornada escolar enmascarando y desborda al llegar a casa, donde se siente seguro. En estos perfiles, las señales tempranas pueden ser <strong>invisibles para el observador externo</strong> hasta el momento mismo del desbordamiento. No es un fallo de observación: es la fenomenología real del perfil.`,
+  },
+  perfil_leve: {
+    titulo: 'Perfiles con bajas necesidades de apoyo',
+    cuerpo: `Antes llamados "alto funcionamiento" (terminología que la propia comunidad autista cuestiona por ocultar dificultades reales). Son perfiles con lenguaje preservado, capacidad cognitiva en rango típico o superior, y que pueden parecer "que están bien" en superficie. La literatura insiste en que la sutileza externa <em>no implica</em> menor sufrimiento interno. La sobrecarga sensorial, la fatiga social y la dificultad <span class="gloss" onclick="showGloss('interocepcion')">interoceptiva</span> pueden ser igual o más intensas; lo que cambia es la visibilidad. Los episodios en estos perfiles suelen aparecer como "explosiones sin causa" precisamente porque el preludio ha ocurrido <strong>internamente</strong> o ha sido enmascarado.`,
+  },
+};
+
+function renderInfo(p) {
+  let html = '<h1>Saber</h1>';
+  html += '<p style="font-size:0.9rem; color:var(--ink-mute); margin: 4px 0 18px;">Marco conceptual y herramientas de actuación. Toca cualquier término subrayado para ampliar.</p>';
+
+  // Acceso directo a estrategias prácticas — lo más accionable
+  html += `<div class="card warn" style="margin-bottom:18px;">
+    <h3>Estrategias prácticas</h3>
+    <p style="margin: 8px 0 12px; font-size:0.9rem;">Marcos de actuación organizados por momento (antes / durante / después) y por situación: refuerzo que no rebota, gestión de insultos, atención preventiva, extinción del sabotaje. Para usar antes de un episodio anticipado, durante uno en curso, o en frío al revisar lo ocurrido.</p>
+    <button class="btn full" onclick="openStrategiesGuide()">Abrir guía de estrategias</button>
+  </div>`;
+
+  // Manifesto antropológico
+  html += `<div class="card accent">
+    <h3>La mirada antropológica</h3>
+    <p style="margin-top:8px; font-size:0.92rem;">Un antropólogo no llega con un veredicto sobre la tribu que va a estudiar. Llega con un cuaderno. Anota lo que ve, cuándo, dónde, en qué orden, con quién. <strong>Solo después &mdash;cuando hay suficientes notas&mdash; aparecen los patrones</strong>.</p>
+    <p style="margin-top:8px; font-size:0.92rem;">Este cuaderno aplica esa misma mirada al hogar. Registramos sin interpretar prematuramente. Describimos &mdash;"se tiró al suelo y gritó"&mdash; en lugar de etiquetar &mdash;"tuvo una rabieta"&mdash;. Esta diferencia no es estética: es metodológica. Las descripciones se pueden contar, comparar, correlacionar. Las etiquetas no.</p>
+  </div>`;
+
+  html += '<div class="section-h">El modelo de cuatro términos</div>';
+  html += `<div class="card">
+    <p style="font-size:0.92rem; line-height:1.6;">El registro se apoya en una secuencia validada en la literatura: <span class="gloss" onclick="showGloss('setting_event')">setting event</span> &rarr; <span class="gloss" onclick="showGloss('antecedente')">antecedente</span> &rarr; conducta &rarr; consecuencia.</p>
+    <p style="margin-top:10px; font-size:0.9rem;">El setting event es el factor distal que se establece horas o días antes (mal sueño, otitis larvada, cambio de medicación). El antecedente es el evento inmediato. La distinción es clave: explica por qué el mismo estímulo desborda al niño un día y otro no.</p>
+    <p style="margin-top:10px; font-size:0.85rem; color:var(--ink-soft);">Por eso esta app pide dos registros separados: el episodio (cuando ocurre) y el check-in del día (sueño, ánimo, salud). Sin el segundo, la mitad del patrón queda invisible.</p>
+  </div>`;
+
+  html += '<div class="section-h">Las fases del episodio</div>';
+  html += `<div class="card">
+    <p style="font-size:0.92rem; margin-bottom:12px;">Modelo de Myles &amp; Southwick (1999). Los episodios no son binarios (calma/explosión). Tienen fases predecibles:</p>
+    <ol style="font-size:0.9rem; line-height:1.8; padding-left: 20px;">
+      <li><strong>Preludio (<span class="gloss" onclick="showGloss('rumbling')">rumbling</span>)</strong>: señales sutiles. Es la ventana de oro para intervenir &mdash; cuando es visible.</li>
+      <li><strong>Escalada</strong>: las conductas se intensifican. Aún hay margen para redirigir.</li>
+      <li><strong>Pico</strong>: pérdida de control. La amígdala domina sobre la corteza prefrontal. La razón verbal deja de funcionar.</li>
+      <li><strong>Recuperación</strong>: descenso. Posible agotamiento, vergüenza, sueño.</li>
+    </ol>
+    <p style="margin-top:12px; font-size:0.85rem; color:var(--ink-soft);">El modelo se describió observando perfiles con señales relativamente visibles. En perfiles con <span class="gloss" onclick="showGloss('perfil_leve')">bajas necesidades de apoyo</span> o con <span class="gloss" onclick="showGloss('masking')">masking</span>, el preludio puede ser <strong>interno</strong> (interocepción, fatiga acumulada, sobrecarga cognitiva) o haber sido <strong>suprimido conscientemente</strong> por el niño durante la jornada. Los episodios pueden parecer súbitos &mdash; el clásico "estallido al llegar a casa" después de un día sin incidentes en el cole. <strong>Esto no es un fallo del observador</strong>: es información sobre el perfil. En estos casos, la palanca útil son los <span class="gloss" onclick="showGloss('setting_event')">setting events</span> (sueño, fatiga acumulada, demandas escolares previas, sobrecarga sensorial del día), no las señales inmediatas.</p>
+  </div>`;
+
+  html += '<div class="section-h">Sobrecarga sensorial</div>';
+  html += `<div class="card">
+    <p style="font-size:0.92rem;">La <span class="gloss" onclick="showGloss('sobrecarga_sensorial')">sobrecarga sensorial</span> es el desencadenante más documentado. Las personas autistas no filtran automáticamente los estímulos irrelevantes: el zumbido de un <span class="gloss" onclick="showGloss('fluorescente')">fluorescente</span>, el eco de una cafetería o la etiqueta de una camiseta llegan al sistema nervioso a intensidad plena. Cuando varios se acumulan, se cruza un umbral.</p>
+    <p style="margin-top:10px; font-size:0.85rem;">No menos importante: la <span class="gloss" onclick="showGloss('interocepcion')">interocepción</span>. Un niño puede no percibir que tiene hambre, frío o necesidad de baño hasta que el malestar interno desborda. Si los episodios siempre ocurren a las 19h y antes de la cena, el primer paso es descartar hambre.</p>
+  </div>`;
+
+  html += '<div class="section-h">Comorbilidades médicas</div>';
+  html += `<div class="card warn">
+    <p style="font-size:0.92rem;">La literatura documenta la asociación entre conductas desafiantes y comorbilidades médicas que actúan como setting events: <strong>otitis media, reflujo gastroesofágico, estreñimiento, alergias, migrañas, sinusitis y trastornos del sueño</strong>. Un episodio que aparece de la nada después de meses de calma puede estar señalando un proceso médico subyacente.</p>
+    <h4 style="margin-top:12px; margin-bottom:6px;">Cuándo conviene consultar</h4>
+    <ul style="font-size:0.88rem; line-height:1.7; padding-left:20px;">
+      <li>Aumento marcado de la frecuencia o intensidad sin causa obvia.</li>
+      <li>Aparición de autolesión nueva o intensificación de la existente.</li>
+      <li>Signos de dolor (se toca un oído, una zona, llora al masticar, postura antiálgica).</li>
+      <li>Cambios de patrón intestinal o urinario coincidentes.</li>
+      <li>Fiebre, decaimiento o regresión de habilidades.</li>
+      <li>Trastorno del sueño persistente.</li>
+    </ul>
+    <p style="margin-top:10px; font-size:0.85rem; color:var(--ink-soft);">Esta herramienta no sustituye la valoración por pediatría, neuropediatría o salud mental infantojuvenil. Lo que sí hace es generar datos longitudinales que pueden ayudar a la consulta.</p>
+  </div>`;
+
+  html += '<div class="section-h">Cómo usar este cuaderno</div>';
+  html += `<div class="card">
+    <ol style="font-size:0.9rem; line-height:1.8; padding-left:20px;">
+      <li><strong>Registra el episodio cuando ocurra</strong> (o lo antes posible). El detalle se pierde en horas.</li>
+      <li><strong>Haz el check-in del día</strong> al final del día o a la mañana siguiente. Este es el dato que más se olvida y más vale.</li>
+      <li><strong>Registra también los casi-episodios</strong>: cuando detectas el preludio y consigues desactivar. Es donde están las estrategias que funcionan.</li>
+      <li><strong>Anota días tranquilos</strong> de vez en cuando. Saber qué tienen en común esos días es tan informativo como el resto.</li>
+      <li><strong>Espera 2-3 semanas antes de buscar patrones</strong>. Los primeros días son ruido.</li>
+      <li><strong>Comparte el informe</strong> con quien colabora en la observación: pareja, abuelos, profesorado, equipo médico.</li>
+    </ol>
+  </div>`;
+
+  html += '<div class="section-h">Glosario</div>';
+  html += '<div class="card"><div class="chip-grid">';
+  Object.keys(GLOSS).forEach(k => {
+    html += `<span class="chip" onclick="showGloss('${k}')">${GLOSS[k].titulo.split('(')[0].trim()}</span>`;
+  });
+  html += '</div></div>';
+
+  html += '<div class="section-h">Datos y privacidad</div>';
+  html += `<div class="card">
+    <p style="font-size:0.9rem;">Todos los datos se guardan <strong>solo en este dispositivo</strong>, en el almacenamiento local del navegador. No hay servidor, cuenta, ni envío de información a ningún sitio. Si borras los datos del navegador, se borran los registros.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+      <button class="btn ghost sm" onclick="exportData()">Exportar (JSON)</button>
+      <button class="btn ghost sm" onclick="importData()">Importar (JSON)</button>
+    </div>
+    <button class="btn subtle sm full" style="margin-top:8px;" onclick="openProfileManager()">Gestionar perfiles</button>
+    <button class="btn subtle sm full" style="margin-top:8px;" onclick="openCustomTags()">Etiquetas personalizadas del perfil</button>
+  </div>`;
+
+  html += '<div class="section-h">Bases científicas</div>';
+  html += `<div class="card">
+    <p style="font-size:0.85rem; line-height:1.7; color:var(--ink-soft);">
+      Modelo ABC y análisis funcional: Skinner (operant conditioning), Lovaas (1970s), Carr et al. (cuatro términos).<br>
+      Setting events y fatiga como factor: Carr & Owen-DeSchryver (2007); Smith, Carr & Moskowitz (2016).<br>
+      Fases del episodio: Myles & Southwick (1999).<br>
+      Comorbilidades médicas como setting events: literatura recogida en Mazefsky et al. y revisiones interdisciplinares (PMC9324526).<br>
+      Diferencias sensoriales en TEA: criterio DSM-5 (2013); prevalencia 94-96% en adultos autistas; Autism Speaks; Autism.org.uk; Temple Grandin sobre fluorescentes.
+    </p>
+  </div>`;
+
+  html += `<p style="text-align:center; font-size:0.78rem; color:var(--ink-mute); margin: 20px 0 30px;">Cuaderno de Campo · v1<br>Herramienta libre, sin ánimo de lucro</p>`;
+
+  return html;
+}
+
+function showGloss(key) {
+  const g = GLOSS[key];
+  if (!g) return;
+  openModal({
+    title: g.titulo,
+    body: `<p style="line-height:1.7;">${g.cuerpo}</p>`,
+    footer: `<button class="btn full" onclick="closeModal()">Entendido</button>`,
+  });
+}
+
+/* ============================================================
+   8b. GUÍA DE ESTRATEGIAS PRÁCTICAS
+   ============================================================ */
+
+const STRATEGIES = [
+  {
+    cat: 'Antes — prevención',
+    items: [
+      { t: 'Anticipar transiciones', d: 'Aviso 30-60 segundos antes con voz tranquila: "ahora vamos a cenar, terminas el dibujo y guardamos". Reduce la respuesta de escape ante demandas inesperadas.' },
+      { t: 'Bajar la demanda comunicativa', d: 'No exigir respuestas verbales codificadas (saludar, despedirse, dar besos) cuando el niño ya está en transición o absorto. Ofrecer alternativas no verbales (gesto, mirada, choque de manos).' },
+      { t: 'Dar guiones concretos', d: 'En lugar de esperar que improvise, darle frases hechas: "puedo decir: estoy jugando, ahora no". Practicarlas en frío con muñecos.' },
+      { t: 'Atención preventiva antes de dejarlo solo', d: 'Antes de coger el teléfono, ducharte, hablar con otro adulto: 60 segundos de mirada y conexión. "Voy a estar diez minutos al teléfono. Cuando termine, jugamos." La conexión saciada antes evita el sabotaje después.' },
+    ],
+  },
+  {
+    cat: 'Durante — gestión en caliente',
+    items: [
+      { t: 'Frase corta para límites', d: '"Los insultos no." "Eso no se hace." Sin discurso. Una frase, un gesto, se acabó. La regañina larga refuerza la conducta porque carga energía emocional.' },
+      { t: 'No abandonar dramáticamente', d: 'Si el niño sabotea una llamada y tú la cortas con drama, le has dado el resultado que buscaba. Mejor: "te llamo en un rato" con calma, y vuelves a ello luego.' },
+      { t: 'Extinción de la conducta de interrupción', d: 'Si interrumpe / sabotea para captar atención, no responder, no mirarle, no reñirle, seguir. Los primeros días empeora antes de mejorar (extinction burst). Si cedes en el día 3, has reforzado más fuerte: "si insisto mucho, funciona".' },
+      { t: 'Validar emoción, no la conducta', d: '"Veo que te ha molestado que te interrumpiéramos" no es lo mismo que "tienes razón en pegar". Reconocer lo que siente sin aprobar lo que hizo.' },
+      { t: 'Distancia física antes que sujetar', d: 'En desbordamiento, mantener al niño seguro pero no sujetarle a menos que se autolesione. La sujeción intensifica la activación. Distancia tranquila.' },
+      { t: 'Silencio mejor que razonar', d: 'En pico, la corteza prefrontal está secuestrada por la amígdala. La razón verbal no llega. Silencio, presencia, esperar la bajada.' },
+    ],
+  },
+  {
+    cat: 'Después — enseñanza en frío',
+    items: [
+      { t: 'Recuperar lo ocurrido en calma', d: 'Esa noche, al día siguiente con un cuento, dibujando: "antes, cuando estabas con tus trenes y llamó mami...". Sin tono de regañina. Validar primero, repertorio alternativo después.' },
+      { t: 'Repertorio concreto', d: '"La próxima vez puedes decir: estoy ocupado". Practicar con muñecos. Repetir muchas veces. La generalización es lenta — necesita ver la misma escena en muchos contextos.' },
+      { t: 'No exigir disculpa forzada', d: 'El "perdón" obligado no enseña respeto, enseña teatro. El respeto se aprende viendo respeto y siendo escuchado en sus emociones, aunque la conducta haya estado mal.' },
+      { t: 'Reparación, no castigo', d: 'En vez de pedir perdón: "¿qué podemos hacer para que mami se sienta bien?". Un dibujo, un gesto. Repara la relación, no impone humillación.' },
+    ],
+  },
+  {
+    cat: 'Refuerzo positivo · cuando el elogio rebota',
+    items: [
+      { t: 'Refuerzo descriptivo, no valorativo', d: 'En lugar de "qué bien lo has hecho, eres muy bueno", decir "has esperado a que terminara la llamada, así he podido hablar tranquila". Describes la conducta y su efecto, sin emitir juicio. Él saca la conclusión solo.' },
+      { t: 'Refuerzo no verbal', d: 'Una sonrisa breve, un guiño, una mano en el hombro al pasar, mirarle un segundo y volver a lo tuyo. Para muchos perfiles funciona infinitamente mejor que las palabras: comunica "te he visto" sin ponerlo en el foco.' },
+      { t: 'Refuerzo por consecuencia natural', d: 'Si esperó bien mientras hablabas por teléfono, al colgar simplemente le haces caso de verdad un rato. Sin verbalizar el premio. Él aprende que su conducta produjo el resultado que buscaba.' },
+      { t: 'Refuerzo diferido y de costado', d: 'Esa noche, contándole a otro adulto delante de él: "hoy ha esperado mientras hablaba con la abuela". Él lo escucha sin ser receptor directo, no salta el mecanismo defensivo. Y oír cómo le describen a otros adultos es muy potente.' },
+      { t: 'Reconocer la dificultad, no solo el logro', d: '"Sé que te costaba esperar y has esperado". Reconoce el esfuerzo real. Para niños que rechazan el elogio frontal, sienten que les ves de verdad, no que les encajonas en una identidad.' },
+      { t: 'Evitar etiquetas de identidad', d: 'No "eres un niño muy bueno" / "eres muy responsable". Las etiquetas, aunque positivas, encierran. Decir "no soy así" es defender el derecho a no serlo. Mejor describir la conducta concreta que generalizar el carácter.' },
+    ],
+  },
+  {
+    cat: 'Atención y celos · cuando sabotea',
+    items: [
+      { t: 'Detectar la función', d: 'Si sabotea cuando hablas con otros, el motor casi siempre es atención perdida. La conducta es eficaz: cualquier respuesta —incluida la regañina— le devuelve foco. Por eso se mantiene.' },
+      { t: 'Saciar antes', d: '60 segundos de conexión genuina antes de empezar la actividad que va a "perderle" (llamada, conversación, tarea). Aviso del tiempo previsto. Plan claro de qué hace él mientras.' },
+      { t: 'No reaccionar al sabotaje', d: 'Mientras interrumpe, sigue como si no estuviera pasando. Sin mirarle, sin reñirle, sin pedirle que pare. Si la conducta deja de producir atención, deja de ser útil para él.' },
+      { t: 'Reforzar el silencio bueno', d: 'En el momento en que sí espera, dos minutos sin interrumpir, interrumpir tú la actividad un segundo: mirarle, sonreírle, "gracias por esperar", volver a lo tuyo. Le enseñas que esperar bien también devuelve atención.' },
+      { t: 'Consistencia entre cuidadores', d: 'Si tú extingues pero otro cuidador le riñe o cede, le sigue funcionando con esa persona y por contagio sigue probándolo contigo. Acordar protocolo común: aviso previo, no reacción al sabotaje, refuerzo de la espera.' },
+    ],
+  },
+  {
+    cat: 'Insultos y palabras hirientes',
+    items: [
+      { t: 'Una frase, sin discurso', d: '"Los insultos no". Sin levantar la voz, sin sermón. Cualquier respuesta más larga le da poder a la palabra y la fija como herramienta.' },
+      { t: 'Consecuencia natural, no castigo', d: 'Si te insulta, te alejas un momento sin drama: "cuando me hables sin insultos, vuelvo". No es castigo, es información: las palabras tienen efecto en la relación.' },
+      { t: 'Repertorio alternativo en frío', d: 'En otro momento: "cuando estés muy enfadado puedes decir: estoy enfadado, déjame solo". Practicarlo. Ofrecer la alternativa antes de necesitarla.' },
+      { t: 'No darle dramatismo', d: 'Cuanta más reacción intensa des al insulto, más probable que se repita. La indiferencia (relativa, marcando límite) lo desarma mejor que la indignación.' },
+    ],
+  },
+];
+
+function openStrategiesGuide(focusCat) {
+  let body = '<p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:18px;">Marcos de actuación organizados por momento. La intervención eficaz vive en el "antes" y en el "después" tanto como en el "durante" —donde solemos poner toda la energía—. Cada estrategia es un punto de partida, no una receta.</p>';
+  STRATEGIES.forEach((cat, idx) => {
+    const collapsed = focusCat ? (cat.cat !== focusCat) : (idx > 0);
+    body += `<details ${collapsed ? '' : 'open'} style="margin-bottom:10px; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:14px 16px;">
+      <summary style="font-family:var(--serif); font-size:1.05rem; font-weight:600; cursor:pointer; color:var(--ink); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        <span>${cat.cat}</span>
+        <span style="color:var(--gold); font-size:0.85rem;">▾</span>
+      </summary>
+      <div style="margin-top:12px; display:grid; gap:14px;">`;
+    cat.items.forEach(item => {
+      body += `<div>
+        <h4 style="font-size:0.95rem; margin-bottom:4px; color:var(--ink);">${item.t}</h4>
+        <p style="font-size:0.88rem; line-height:1.55; color:var(--ink-soft);">${item.d}</p>
+      </div>`;
+    });
+    body += '</div></details>';
+  });
+  openModal({ title: 'Estrategias prácticas', body, footer: `<button class="btn full" onclick="closeModal()">Cerrar</button>` });
+}
+
+
+/* ============================================================
+   9. SISTEMA DE MODALES
+   ============================================================ */
+
+function openModal({ title, body, footer, onClose }) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-h">
+        <h2>${title}</h2>
+        <button class="btn-icon" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">${body}</div>
+      ${footer ? `<div class="modal-foot">${footer}</div>` : ''}
+    </div>
+  </div>`;
+  document.body.style.overflow = 'hidden';
+  if (onClose) window._modalOnClose = onClose;
+}
+
+function closeModal() {
+  document.getElementById('modal-root').innerHTML = '';
+  document.body.style.overflow = '';
+  if (window._modalOnClose) { try { window._modalOnClose(); } catch(e){} window._modalOnClose = null; }
+}
+
+/* ============================================================
+   10. MENÚ DE REGISTRO (FAB +)
+   ============================================================ */
+
+function openRegisterMenu() {
+  if (!DB.getCurrent()) {
+    alert('Crea primero un perfil para empezar a registrar.');
+    return;
+  }
+  openModal({
+    title: '¿Qué quieres registrar?',
+    body: `<div style="display:grid; gap:10px;">
+      <button class="btn full" onclick="closeModal(); setTimeout(openEpisodeForm, 100);">Episodio</button>
+      <p style="font-size:0.82rem; color:var(--ink-mute); margin-top:-4px;">Un episodio de desbordamiento ocurrido. Se registran fase, antecedentes, conducta y lo que ayudó.</p>
+
+      <button class="btn ghost full" onclick="closeModal(); setTimeout(openNearMissForm, 100);">Casi-episodio</button>
+      <p style="font-size:0.82rem; color:var(--ink-mute); margin-top:-4px;">Detectaste el preludio y conseguiste desactivar antes del pico.</p>
+
+      <button class="btn ghost full" onclick="closeModal(); setTimeout(openSituationForm, 100);">Situación / patrón</button>
+      <p style="font-size:0.82rem; color:var(--ink-mute); margin-top:-4px;">Conducta instrumental, capricho, sabotaje, oposición. Patrones que no son desbordamiento pero conviene rastrear.</p>
+
+      <button class="btn ghost full" onclick="closeModal(); setTimeout(openGoodDayForm, 100);">Día tranquilo</button>
+      <p style="font-size:0.82rem; color:var(--ink-mute); margin-top:-4px;">Un día sin desbordamiento. Lo que tuvo de particular ayuda a entender los días buenos.</p>
+
+      <button class="btn ghost full" onclick="closeModal(); setTimeout(openDailyCheckIn, 100);">Diario del día</button>
+      <p style="font-size:0.82rem; color:var(--ink-mute); margin-top:-4px;">Sueño, ánimo, salud, lastre del día anterior. Es el dato que más patrones revela.</p>
+    </div>`,
+  });
+}
+
+/* ============================================================
+   11. FORMULARIO: EPISODIO
+   ============================================================ */
+
+function openEpisodeForm(editId) {
+  const p = DB.getCurrent();
+  let ep = editId ? p.episodes.find(e => e.id === editId) : null;
+  const isEdit = !!ep;
+  if (!ep) {
+    ep = {
+      datetime: new Date().toISOString(),
+      duration: '',
+      intensity: null,
+      phase_caught: null,
+      episode_type: null,
+      indicators: [],
+      location: '',
+      activity: '',
+      sensorial: [],
+      demanda: [],
+      tempranas: [],
+      conducta: [],
+      helped: [],
+      worsened: [],
+      recovery_min: '',
+      notes: '',
+    };
+  }
+  // Compatibilidad con registros antiguos
+  if (!ep.indicators) ep.indicators = [];
+
+  const formId = 'ep-form';
+  const body = `
+    <form id="${formId}">
+      <div class="section-h">Cuándo</div>
+      <div class="field-row">
+        <div class="field">
+          <label>Fecha y hora</label>
+          <input type="datetime-local" id="ep-datetime" value="${U.toLocalDateTimeInput(ep.datetime)}">
+        </div>
+        <div class="field">
+          <label>Duración (min)</label>
+          <input type="number" id="ep-duration" min="1" max="180" value="${ep.duration || ''}" placeholder="—">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Intensidad</label>
+        <div class="scale" data-scale="ep-intensity" data-value="${ep.intensity || ''}">
+          ${[1,2,3,4,5].map(n => `<div class="scale-dot ${ep.intensity===n?'active':''}" data-val="${n}">${n}</div>`).join('')}
+        </div>
+        <p class="field-help">1 = molestia leve · 5 = pérdida total de control</p>
+      </div>
+
+      <div class="field">
+        <label>¿Hubo aviso previo?</label>
+        <div class="chip-grid" data-multi="false" data-name="phase_caught">
+          ${AVISO.map(f => `<span class="chip ${ep.phase_caught===f.id?'active':''}" data-val="${f.id}">${f.label}</span>`).join('')}
+        </div>
+        <p class="field-help">En perfiles con señales sutiles, internas o enmascaradas (<span class="gloss" onclick="showGloss('masking')">masking</span>), los avisos pueden no ser visibles. "Pareció surgir de golpe" es una respuesta válida y a menudo la más honesta &mdash; no es un fallo del observador.</p>
+      </div>
+
+      <div class="section-h">Dónde y haciendo qué</div>
+      <div class="field">
+        <label>Lugar</label>
+        <input type="text" id="ep-location" list="locations-list" value="${U.esc(ep.location)}" placeholder="ej: Casa · cocina">
+        <datalist id="locations-list">
+          ${[...CAT.lugares, ...(p.customTags.lugares || [])].map(l => `<option value="${U.esc(l)}"></option>`).join('')}
+        </datalist>
+      </div>
+      <div class="field">
+        <label>Actividad inmediatamente previa</label>
+        <input type="text" id="ep-activity" list="activities-list" value="${U.esc(ep.activity)}" placeholder="ej: cena, vestirse, salir del cole">
+        <datalist id="activities-list">
+          ${[...CAT.actividades, ...(p.customTags.actividades || [])].map(l => `<option value="${U.esc(l)}"></option>`).join('')}
+        </datalist>
+      </div>
+
+      <div class="section-h">Antecedentes sensoriales</div>
+      <div class="chip-grid" data-multi="true" data-name="sensorial">
+        ${U.getCatalog('sensorial').map(t => `<span class="chip accent ${ep.sensorial.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Antecedentes de demanda / social</div>
+      <div class="chip-grid" data-multi="true" data-name="demanda">
+        ${U.getCatalog('demanda').map(t => `<span class="chip ${ep.demanda.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Señales tempranas observadas</div>
+      <div class="chip-grid" data-multi="true" data-name="tempranas">
+        ${U.getCatalog('tempranas').map(t => `<span class="chip ${ep.tempranas.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Conducta observada</div>
+      <div class="chip-grid" data-multi="true" data-name="conducta">
+        ${CAT.conducta.map(t => `<span class="chip ${ep.conducta.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Qué ayudó</div>
+      <div class="chip-grid" data-multi="true" data-name="helped">
+        ${U.getCatalog('ayuda').map(t => `<span class="chip calm ${ep.helped.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Qué empeoró</div>
+      <div class="chip-grid" data-multi="true" data-name="worsened">
+        ${CAT.empeora.map(t => `<span class="chip ${ep.worsened.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Después</div>
+      <div class="field">
+        <label>Tiempo de recuperación (min)</label>
+        <input type="number" id="ep-recovery" min="0" max="300" value="${ep.recovery_min || ''}" placeholder="—">
+      </div>
+
+      <div class="section-h">Naturaleza del episodio</div>
+      <p class="field-help" style="margin: -4px 0 10px;">Distinción funcional, no etiqueta de juicio. Una llamada de atención es comportamiento normal con un objetivo concreto; un desbordamiento es respuesta involuntaria a sobrecarga. Los patrones de cada uno son distintos &mdash; mezclarlos contamina la lectura. Si no lo tienes claro, marca "incierto" o déjalo en blanco.</p>
+      <div class="chip-grid" data-multi="false" data-name="episode_type" style="margin-bottom:14px;">
+        <span class="chip ${ep.episode_type==='overload'?'active':''}" data-val="overload">Desbordamiento</span>
+        <span class="chip ${ep.episode_type==='instrumental'?'active':''}" data-val="instrumental">Llamada de atención</span>
+        <span class="chip ${ep.episode_type==='mixed'?'active':''}" data-val="mixed">Incierto / mixto</span>
+      </div>
+      <label>Indicadores observados (opcional)</label>
+      <div class="chip-grid" data-multi="true" data-name="indicators">
+        <span class="chip ${ep.indicators.includes('goal')?'active':''}" data-val="goal">Buscaba un objetivo concreto</span>
+        <span class="chip ${ep.indicators.includes('ceased_obtain')?'active':''}" data-val="ceased_obtain">Cesó al obtener / ceder</span>
+        <span class="chip ${ep.indicators.includes('audience')?'active':''}" data-val="audience">Buscaba audiencia / mirada</span>
+        <span class="chip ${ep.indicators.includes('not_ceased_ignore')?'active':''}" data-val="not_ceased_ignore">No cesó al ignorar ni ceder</span>
+        <span class="chip ${ep.indicators.includes('exhaustion')?'active':''}" data-val="exhaustion">Agotamiento marcado posterior</span>
+        <span class="chip ${ep.indicators.includes('shame')?'active':''}" data-val="shame">Vergüenza / retraimiento posterior</span>
+      </div>
+      <p class="field-help" style="margin-top:8px;">Los tres primeros indicadores apuntan a llamada de atención; los tres últimos a desbordamiento. La presencia de unos y ausencia de otros suele aclarar la naturaleza del episodio.</p>
+
+      <div class="field" style="margin-top:18px;">
+        <label>Notas (descripción libre, lo que viste y oíste)</label>
+        <textarea id="ep-notes" placeholder="Describe lo observado de forma neutra. ej: 'estaba pintando, encendí el flexo, paró en seco, se levantó y empezó a pasear, le pregunté qué tal y empezó a llorar fuerte y a pegarse en la pierna'">${U.esc(ep.notes)}</textarea>
+      </div>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft);">
+        <button type="button" class="btn ghost full sm" onclick="openStrategiesGuide()">Ver guía de estrategias</button>
+      </div>
+    </form>
+  `;
+
+  const footer = `
+    ${isEdit ? `<button class="btn danger" onclick="confirmDelete('episode','${ep.id}')">Eliminar</button>` : ''}
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="saveEpisode('${ep.id || ''}')">Guardar</button>
+  `;
+
+  openModal({ title: isEdit ? 'Editar episodio' : 'Nuevo episodio', body, footer });
+  attachChipHandlers();
+  attachScaleHandlers();
+}
+
+function saveEpisode(id) {
+  const p = DB.getCurrent();
+  const dt = document.getElementById('ep-datetime').value;
+  if (!dt) { alert('Indica fecha y hora'); return; }
+
+  const ep = {
+    id: id || ('e_' + Date.now()),
+    kind: 'episode',
+    datetime: new Date(dt).toISOString(),
+    duration: parseInt(document.getElementById('ep-duration').value) || null,
+    intensity: getScale('ep-intensity'),
+    phase_caught: getChipValue('phase_caught'),
+    episode_type: getChipValue('episode_type'),
+    indicators: getChipValues('indicators'),
+    location: document.getElementById('ep-location').value.trim(),
+    activity: document.getElementById('ep-activity').value.trim(),
+    sensorial: getChipValues('sensorial'),
+    demanda: getChipValues('demanda'),
+    tempranas: getChipValues('tempranas'),
+    conducta: getChipValues('conducta'),
+    helped: getChipValues('helped'),
+    worsened: getChipValues('worsened'),
+    recovery_min: parseInt(document.getElementById('ep-recovery').value) || null,
+    notes: document.getElementById('ep-notes').value.trim(),
+  };
+
+  if (id) {
+    DB.updateEpisode(ep);
+  } else {
+    p.episodes.unshift(ep);
+    DB.updateProfile(p);
+  }
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   12. FORMULARIO: CASI-EPISODIO
+   ============================================================ */
+
+function openNearMissForm(editId) {
+  const p = DB.getCurrent();
+  let nm = editId ? p.nearMisses.find(e => e.id === editId) : null;
+  const isEdit = !!nm;
+  if (!nm) {
+    nm = { datetime: new Date().toISOString(), location: '', tempranas: [], helped: [], notes: '' };
+  }
+
+  const body = `
+    <form id="nm-form">
+      <p style="font-size:0.9rem; color:var(--ink-soft); background:var(--sage-soft); padding:10px 12px; border-radius:8px; margin-bottom:14px;">
+        <strong>Casi-episodio</strong>: detectaste señales tempranas y conseguiste desactivar antes del pico. Estos registros son los más valiosos &mdash; aquí están las estrategias que funcionan en este perfil.
+      </p>
+      <div class="field-row">
+        <div class="field">
+          <label>Fecha y hora</label>
+          <input type="datetime-local" id="nm-datetime" value="${U.toLocalDateTimeInput(nm.datetime)}">
+        </div>
+        <div class="field">
+          <label>Lugar</label>
+          <input type="text" id="nm-location" list="locations-list" value="${U.esc(nm.location)}">
+          <datalist id="locations-list">
+            ${[...CAT.lugares, ...(p.customTags.lugares || [])].map(l => `<option value="${U.esc(l)}"></option>`).join('')}
+          </datalist>
+        </div>
+      </div>
+
+      <div class="section-h">Señales tempranas que detectaste</div>
+      <div class="chip-grid" data-multi="true" data-name="tempranas">
+        ${U.getCatalog('tempranas').map(t => `<span class="chip ${nm.tempranas.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="section-h">Qué hiciste / qué ayudó</div>
+      <div class="chip-grid" data-multi="true" data-name="helped">
+        ${U.getCatalog('ayuda').map(t => `<span class="chip calm ${nm.helped.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>Notas</label>
+        <textarea id="nm-notes" placeholder="Qué viste, qué hiciste, cómo se desactivó">${U.esc(nm.notes)}</textarea>
+      </div>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft);">
+        <button type="button" class="btn ghost full sm" onclick="openStrategiesGuide()">Ver guía de estrategias</button>
+      </div>
+    </form>
+  `;
+
+  const footer = `
+    ${isEdit ? `<button class="btn danger" onclick="confirmDelete('near','${nm.id}')">Eliminar</button>` : ''}
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="saveNearMiss('${nm.id || ''}')">Guardar</button>
+  `;
+
+  openModal({ title: isEdit ? 'Editar casi-episodio' : 'Casi-episodio', body, footer });
+  attachChipHandlers();
+}
+
+function saveNearMiss(id) {
+  const p = DB.getCurrent();
+  const dt = document.getElementById('nm-datetime').value;
+  const nm = {
+    id: id || ('n_' + Date.now()),
+    kind: 'near',
+    datetime: new Date(dt).toISOString(),
+    location: document.getElementById('nm-location').value.trim(),
+    tempranas: getChipValues('tempranas'),
+    helped: getChipValues('helped'),
+    notes: document.getElementById('nm-notes').value.trim(),
+  };
+  if (id) {
+    const i = p.nearMisses.findIndex(e => e.id === id);
+    if (i >= 0) p.nearMisses[i] = nm;
+  } else {
+    p.nearMisses.unshift(nm);
+  }
+  DB.updateProfile(p);
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   13. FORMULARIO: DÍA TRANQUILO
+   ============================================================ */
+
+function openGoodDayForm(editId) {
+  const p = DB.getCurrent();
+  let gd = editId ? p.goodDays.find(e => e.id === editId) : null;
+  const isEdit = !!gd;
+  if (!gd) gd = { datetime: new Date().toISOString(), notes: '' };
+
+  const body = `
+    <form>
+      <p style="font-size:0.9rem; color:var(--ink-soft); background:var(--sage-soft); padding:10px 12px; border-radius:8px; margin-bottom:14px;">
+        Registrar días tranquilos es metodológicamente importante. Los días sin episodios son "no-eventos" tan informativos como los eventos: lo que tienen en común explica mucho.
+      </p>
+      <div class="field">
+        <label>Fecha</label>
+        <input type="datetime-local" id="gd-datetime" value="${U.toLocalDateTimeInput(gd.datetime)}">
+      </div>
+      <div class="field">
+        <label>¿Qué tuvo de particular este día?</label>
+        <textarea id="gd-notes" placeholder="ej: durmió 10 horas, no hubo cambios de plan, hicimos paseo largo por la tarde, no estuvo en sitios con mucha gente, comió temprano">${U.esc(gd.notes)}</textarea>
+      </div>
+    </form>
+  `;
+  const footer = `
+    ${isEdit ? `<button class="btn danger" onclick="confirmDelete('good','${gd.id}')">Eliminar</button>` : ''}
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="saveGoodDay('${gd.id || ''}')">Guardar</button>
+  `;
+  openModal({ title: isEdit ? 'Editar día tranquilo' : 'Día tranquilo', body, footer });
+}
+
+function saveGoodDay(id) {
+  const p = DB.getCurrent();
+  const dt = document.getElementById('gd-datetime').value;
+  const gd = {
+    id: id || ('g_' + Date.now()),
+    kind: 'good',
+    datetime: new Date(dt).toISOString(),
+    notes: document.getElementById('gd-notes').value.trim(),
+  };
+  if (id) {
+    const i = p.goodDays.findIndex(e => e.id === id);
+    if (i >= 0) p.goodDays[i] = gd;
+  } else {
+    p.goodDays.unshift(gd);
+  }
+  DB.updateProfile(p);
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   13b. FORMULARIO: SITUACIÓN / PATRÓN OBSERVADO
+   ============================================================ */
+
+function openSituationForm(editId) {
+  const p = DB.getCurrent();
+  let s = editId ? (p.situations || []).find(e => e.id === editId) : null;
+  const isEdit = !!s;
+  if (!s) {
+    s = {
+      datetime: new Date().toISOString(),
+      types: [],
+      location: '',
+      context: '',
+      description: '',
+      apparent_goal: '',
+      what_i_did: [],
+      worked: null,
+      result_notes: '',
+    };
+  }
+  if (!s.types) s.types = [];
+  if (!s.what_i_did) s.what_i_did = [];
+
+  const body = `
+    <form>
+      <div class="card" style="margin-bottom:18px; background:var(--paper-2); border-color:var(--line);">
+        <p style="font-size:0.86rem; color:var(--ink-soft); line-height:1.5; margin:0;">
+          Para registrar conductas instrumentales, capricho, sabotajes, oposicionismo o cualquier patrón recurrente que <strong>no es desbordamiento</strong> pero conviene rastrear (como interrumpir llamadas o rechazar el elogio). Más corto que un episodio &mdash; pensado para captar el patrón, no el detalle.
+        </p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Fecha y hora</label>
+          <input type="datetime-local" id="sit-datetime" value="${U.toLocalDateTimeInput(s.datetime)}">
+        </div>
+        <div class="field">
+          <label>Lugar</label>
+          <input type="text" id="sit-location" list="locations-list" value="${U.esc(s.location)}" placeholder="ej: Casa · salón">
+          <datalist id="locations-list">
+            ${[...CAT.lugares, ...(p.customTags.lugares || [])].map(l => `<option value="${U.esc(l)}"></option>`).join('')}
+          </datalist>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Contexto inmediato</label>
+        <input type="text" id="sit-context" value="${U.esc(s.context)}" placeholder="ej: estaba hablando por teléfono con la abuela">
+        <p class="field-help">Qué estabas haciendo tú / qué estaba pasando alrededor justo antes.</p>
+      </div>
+
+      <div class="section-h">Tipo de patrón observado</div>
+      <div class="chip-grid" data-multi="true" data-name="sit-types">
+        ${U.getCatalog('situaciones').map(t => `<span class="chip ${s.types.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>Qué pasó (descripción breve)</label>
+        <textarea id="sit-description" placeholder="ej: estaba llamando a la abuela, él jugaba con los trenes contento. Le dijeron 'di hola a mami', tiró el móvil y soltó una palabrota como riéndose">${U.esc(s.description)}</textarea>
+      </div>
+
+      <div class="field">
+        <label>¿Qué parecía querer? (objetivo aparente)</label>
+        <input type="text" id="sit-goal" value="${U.esc(s.apparent_goal)}" placeholder="ej: que cortáramos la llamada · que no le exigieran saludar · recuperar mi atención">
+        <p class="field-help">Si es conducta instrumental, suele haber un objetivo. Si no le ves ninguno, déjalo en blanco.</p>
+      </div>
+
+      <div class="section-h">Qué hiciste tú</div>
+      <div class="chip-grid" data-multi="true" data-name="sit-action">
+        ${CAT.intervencion.map(t => `<span class="chip ${s.what_i_did.includes(t.id)?'active':''}" data-val="${t.id}">${t.label}</span>`).join('')}
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label>¿Funcionó?</label>
+        <div class="chip-grid" data-multi="false" data-name="sit-worked">
+          <span class="chip calm ${s.worked==='yes'?'active':''}" data-val="yes">Sí, se desactivó</span>
+          <span class="chip ${s.worked==='partial'?'active':''}" data-val="partial">A medias</span>
+          <span class="chip accent ${s.worked==='no'?'active':''}" data-val="no">No, escaló</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Notas sobre cómo terminó</label>
+        <textarea id="sit-result" placeholder="ej: cedí y corté la llamada · seguí hablando ignorándole y se fue a otra habitación · le reñí y se calmó pero quedó resentido">${U.esc(s.result_notes)}</textarea>
+      </div>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--line-soft);">
+        <button type="button" class="btn ghost full sm" onclick="openStrategiesGuide()">Ver guía de estrategias</button>
+      </div>
+    </form>
+  `;
+
+  const footer = `
+    ${isEdit ? `<button class="btn danger" onclick="confirmDelete('situation','${s.id}')">Eliminar</button>` : ''}
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="saveSituation('${s.id || ''}')">Guardar</button>
+  `;
+
+  openModal({ title: isEdit ? 'Editar situación' : 'Situación / patrón', body, footer });
+  attachChipHandlers();
+}
+
+function saveSituation(id) {
+  const p = DB.getCurrent();
+  const dt = document.getElementById('sit-datetime').value;
+  const s = {
+    id: id || ('s_' + Date.now()),
+    kind: 'situation',
+    datetime: new Date(dt).toISOString(),
+    types: getChipValues('sit-types'),
+    location: document.getElementById('sit-location').value.trim(),
+    context: document.getElementById('sit-context').value.trim(),
+    description: document.getElementById('sit-description').value.trim(),
+    apparent_goal: document.getElementById('sit-goal').value.trim(),
+    what_i_did: getChipValues('sit-action'),
+    worked: getChipValue('sit-worked'),
+    result_notes: document.getElementById('sit-result').value.trim(),
+  };
+  if (!p.situations) p.situations = [];
+  if (id) {
+    const i = p.situations.findIndex(e => e.id === id);
+    if (i >= 0) p.situations[i] = s;
+  } else {
+    p.situations.unshift(s);
+  }
+  DB.updateProfile(p);
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   14. CHECK-IN DIARIO (setting events)
+   ============================================================ */
+
+function openDailyCheckIn(date) {
+  date = date || U.todayISO();
+  const existing = DB.getDailyLog(date) || {
+    date,
+    sleep_hours: '',
+    sleep_quality: null,
+    sleep_descriptors: [],
+    morning_mood: null,
+    breakfast: null,
+    lunch: null,
+    dinner: null,
+    illness: false,
+    illness_notes: '',
+    routine_change: false,
+    routine_notes: '',
+    medication_change: false,
+    yesterday_episode: false,
+    yesterday_conflict: false,
+    yesterday_school: false,
+    yesterday_notes: '',
+    notes: '',
+  };
+  // Compatibilidad
+  if (!existing.sleep_descriptors) existing.sleep_descriptors = [];
+
+  const sleepChips = [
+    { id: 'difficult_falling', label: 'Le costó dormirse (>30 min)' },
+    { id: 'night_waking',      label: 'Se despertó por la noche' },
+    { id: 'early_waking',      label: 'Se despertó muy temprano' },
+    { id: 'restless',          label: 'Sueño inquieto / pesadillas' },
+    { id: 'difficult_rising',  label: 'Le costó despertarse / levantarse' },
+    { id: 'rested',            label: 'Pareció descansar bien' },
+  ];
+
+  const mealChips = (val) => `
+    <div class="chip-grid" data-multi="false" data-name="meal-${val}" style="margin-top:4px;">
+      <span class="chip ${existing[val]==='good'?'active':''}" data-val="good">Bien</span>
+      <span class="chip ${existing[val]==='little'?'active':''}" data-val="little">Poco</span>
+      <span class="chip ${existing[val]==='none'?'active':''}" data-val="none">Nada</span>
+      <span class="chip ${existing[val]==='skipped'?'active':''}" data-val="skipped">No aplica todavía</span>
+    </div>`;
+
+  const body = `
+    <form>
+      <div class="card calm" style="margin-bottom:18px;">
+        <h4 style="margin-bottom:6px;">¿Cuándo rellenar este registro?</h4>
+        <p style="font-size:0.86rem; color:var(--ink-soft); line-height:1.5;">Lo ideal es <strong>al final del día</strong>, cuando ya sabes cómo ha ido todo. Si lo haces por la mañana, registra solo lo que ya conoces (sueño y ánimo al despertar) y entras a editar más tarde para añadir el resto. Los datos sueltos también suman.</p>
+      </div>
+
+      <div class="field">
+        <label>Fecha del registro</label>
+        <input type="date" id="dl-date" value="${existing.date}">
+        <p class="field-help">El día al que se refiere el registro, no el día en que rellenas.</p>
+      </div>
+
+      <div class="section-h">Sueño · noche anterior</div>
+      <div class="field">
+        <label>Horas dormidas (aprox.)</label>
+        <input type="number" id="dl-hours" min="0" max="16" step="0.5" value="${existing.sleep_hours || ''}" placeholder="ej: 9.5">
+      </div>
+      <div class="field">
+        <label>¿Cómo fue el sueño? (marca lo que aplique)</label>
+        <div class="chip-grid" data-multi="true" data-name="sleep-desc">
+          ${sleepChips.map(c => `<span class="chip ${existing.sleep_descriptors.includes(c.id)?'active':''}" data-val="${c.id}">${c.label}</span>`).join('')}
+        </div>
+        <p class="field-help">Mejor describir lo que pasó que poner una nota subjetiva. Si quieres, además, dar una calidad global:</p>
+        <div class="scale" data-scale="dl-sleep-q" data-value="${existing.sleep_quality || ''}" style="margin-top:6px;">
+          ${[1,2,3,4,5].map(n => `<div class="scale-dot ${existing.sleep_quality===n?'active':''}" data-val="${n}">${n}</div>`).join('')}
+        </div>
+        <p class="field-help">1 = muy malo · 5 = excelente. Opcional.</p>
+      </div>
+
+      <div class="section-h">Estado del día</div>
+      <div class="field">
+        <label>Ánimo al despertar</label>
+        <div class="scale" data-scale="dl-mood" data-value="${existing.morning_mood || ''}">
+          ${[1,2,3,4,5].map(n => `<div class="scale-dot ${existing.morning_mood===n?'active':''}" data-val="${n}">${n}</div>`).join('')}
+        </div>
+        <p class="field-help">1 = mal humor de base, irritable · 5 = espontáneamente alegre y disponible</p>
+      </div>
+
+      <div class="field">
+        <label>Comidas del día</label>
+        <p class="field-help" style="margin-top:0; margin-bottom:6px;">Si todavía no es la hora de una comida, marca "no aplica todavía" y vuelve a editar luego.</p>
+        <div style="display:grid; gap:10px; margin-top:8px;">
+          <div>
+            <span style="font-size:0.85rem; color:var(--ink-soft); font-weight:600;">Desayuno</span>
+            ${mealChips('breakfast')}
+          </div>
+          <div>
+            <span style="font-size:0.85rem; color:var(--ink-soft); font-weight:600;">Comida</span>
+            ${mealChips('lunch')}
+          </div>
+          <div>
+            <span style="font-size:0.85rem; color:var(--ink-soft); font-weight:600;">Cena</span>
+            ${mealChips('dinner')}
+          </div>
+        </div>
+      </div>
+
+      <div class="section-h">Salud y rutina</div>
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-illness" ${existing.illness ? 'checked' : ''} style="width:auto;">
+        <span>Hay malestar o enfermedad</span>
+      </label>
+      <input type="text" id="dl-illness-notes" placeholder="Detalle: otitis, mocos, fiebre, dolor..." value="${U.esc(existing.illness_notes || '')}" style="margin-bottom:14px;">
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-routine" ${existing.routine_change ? 'checked' : ''} style="width:auto;">
+        <span>Cambio de rutina hoy</span>
+      </label>
+      <input type="text" id="dl-routine-notes" placeholder="Detalle: visita, sin cole, viaje, otra persona en casa..." value="${U.esc(existing.routine_notes || '')}" style="margin-bottom:14px;">
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-medication" ${existing.medication_change ? 'checked' : ''} style="width:auto;">
+        <span>Cambio de medicación reciente</span>
+      </label>
+
+      <div class="section-h">Lastre del día anterior</div>
+      <p class="field-help" style="margin-top:-4px; margin-bottom:10px;">Cosas que pasaron ayer pero pueden estar pesando hoy y poniéndolo a la defensiva. Esto es un setting event clave que la mayoría de registros olvidan.</p>
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-yest-ep" ${existing.yesterday_episode ? 'checked' : ''} style="width:auto;">
+        <span>Hubo episodio o casi-episodio ayer</span>
+      </label>
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-yest-conf" ${existing.yesterday_conflict ? 'checked' : ''} style="width:auto;">
+        <span>Conflicto o discusión sin cerrar bien</span>
+      </label>
+
+      <label style="display:flex; align-items:center; gap:8px; padding: 8px 0;">
+        <input type="checkbox" id="dl-yest-sch" ${existing.yesterday_school ? 'checked' : ''} style="width:auto;">
+        <span>Algo del cole pendiente o desagradable</span>
+      </label>
+
+      <input type="text" id="dl-yest-notes" placeholder="Detalle de lo de ayer (opcional)" value="${U.esc(existing.yesterday_notes || '')}" style="margin-top:8px; margin-bottom:14px;">
+
+      <div class="field" style="margin-top:14px;">
+        <label>Otras notas del día</label>
+        <textarea id="dl-notes" placeholder="Lo que consideres relevante: cambios sutiles, observaciones, contexto que ayude a leer un episodio si lo hay">${U.esc(existing.notes || '')}</textarea>
+      </div>
+    </form>
+  `;
+
+  const footer = `
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="saveDailyLog()">Guardar</button>
+  `;
+  openModal({ title: 'Diario del día', body, footer });
+  attachScaleHandlers();
+  attachChipHandlers();
+}
+
+function saveDailyLog() {
+  const getMeal = name => {
+    const grid = document.querySelector(`.chip-grid[data-name="meal-${name}"]`);
+    if (!grid) return null;
+    const active = grid.querySelector('.chip.active');
+    return active ? active.dataset.val : null;
+  };
+  const sleepDescGrid = document.querySelector('.chip-grid[data-name="sleep-desc"]');
+  const sleep_descriptors = sleepDescGrid
+    ? Array.from(sleepDescGrid.querySelectorAll('.chip.active')).map(c => c.dataset.val)
+    : [];
+
+  const log = {
+    date: document.getElementById('dl-date').value,
+    sleep_hours: parseFloat(document.getElementById('dl-hours').value) || null,
+    sleep_quality: getScale('dl-sleep-q'),
+    sleep_descriptors,
+    morning_mood: getScale('dl-mood'),
+    breakfast: getMeal('breakfast'),
+    lunch: getMeal('lunch'),
+    dinner: getMeal('dinner'),
+    // mantener apetito calculado para retrocompatibilidad
+    appetite: null,
+    illness: document.getElementById('dl-illness').checked,
+    illness_notes: document.getElementById('dl-illness-notes').value.trim(),
+    routine_change: document.getElementById('dl-routine').checked,
+    routine_notes: document.getElementById('dl-routine-notes').value.trim(),
+    medication_change: document.getElementById('dl-medication').checked,
+    yesterday_episode: document.getElementById('dl-yest-ep').checked,
+    yesterday_conflict: document.getElementById('dl-yest-conf').checked,
+    yesterday_school: document.getElementById('dl-yest-sch').checked,
+    yesterday_notes: document.getElementById('dl-yest-notes').value.trim(),
+    notes: document.getElementById('dl-notes').value.trim(),
+  };
+  // Compute apetito agregado (peor de las tres comidas) para análisis
+  const mealScore = m => m === 'good' ? 5 : m === 'little' ? 2 : m === 'none' ? 1 : null;
+  const meals = [log.breakfast, log.lunch, log.dinner].map(mealScore).filter(v => v !== null);
+  if (meals.length) log.appetite = Math.min(...meals);
+
+  DB.addDailyLog(log);
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   15. INTERACCIÓN CON CHIPS Y ESCALAS
+   ============================================================ */
+
+function attachChipHandlers() {
+  document.querySelectorAll('.chip-grid').forEach(grid => {
+    const multi = grid.dataset.multi === 'true';
+    grid.querySelectorAll('.chip').forEach(chip => {
+      chip.onclick = () => {
+        if (multi) {
+          chip.classList.toggle('active');
+        } else {
+          grid.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        }
+      };
+    });
+  });
+}
+
+function attachScaleHandlers() {
+  document.querySelectorAll('.scale').forEach(scale => {
+    scale.querySelectorAll('.scale-dot').forEach(dot => {
+      dot.onclick = () => {
+        scale.querySelectorAll('.scale-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        scale.dataset.value = dot.dataset.val;
+      };
+    });
+  });
+}
+
+function getChipValues(name) {
+  const grid = document.querySelector(`.chip-grid[data-name="${name}"]`);
+  if (!grid) return [];
+  return Array.from(grid.querySelectorAll('.chip.active')).map(c => c.dataset.val);
+}
+
+function getChipValue(name) {
+  const grid = document.querySelector(`.chip-grid[data-name="${name}"]`);
+  if (!grid) return null;
+  const active = grid.querySelector('.chip.active');
+  return active ? active.dataset.val : null;
+}
+
+function getScale(scaleId) {
+  const scale = document.querySelector(`.scale[data-scale="${scaleId}"]`);
+  if (!scale) return null;
+  const active = scale.querySelector('.scale-dot.active');
+  return active ? parseInt(active.dataset.val) : null;
+}
+
+/* ============================================================
+   16. CONFIRMACIÓN DE BORRADO
+   ============================================================ */
+
+function confirmDelete(type, id) {
+  if (!confirm('¿Eliminar este registro? No se puede deshacer.')) return;
+  if (type === 'episode') DB.deleteEpisode(id);
+  else if (type === 'near') DB.deleteNearMiss(id);
+  else if (type === 'good') DB.deleteGoodDay(id);
+  else if (type === 'situation') DB.deleteSituation(id);
+  closeModal();
+  render();
+}
+
+
+/* ============================================================
+   17. GESTIÓN DE PERFILES
+   ============================================================ */
+
+function openProfileSwitcher() {
+  const data = DB.load();
+  if (data.profiles.length === 0) {
+    openProfileCreate();
+    return;
+  }
+  let body = '<p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:14px;">Cada perfil tiene sus propios registros y etiquetas. Útil cuando se observa a más de un niño, o cuando varios cuidadores registran por separado.</p>';
+  body += '<div style="display:grid; gap:8px;">';
+  data.profiles.forEach(p => {
+    const isCurrent = p.id === data.current;
+    body += `<button class="btn ${isCurrent ? '' : 'ghost'} full" onclick="switchProfile('${p.id}')" style="justify-content:space-between;">
+      <span>${U.esc(p.name)}${p.age ? ' · ' + U.esc(p.age) : ''}</span>
+      <span style="font-size:0.78rem; opacity:0.7;">${(p.episodes || []).length} ep</span>
+    </button>`;
+  });
+  body += '</div>';
+  body += '<div class="divider"></div>';
+  body += '<div style="display:grid; gap:8px;">';
+  body += '<button class="btn subtle full" onclick="openProfileCreate()">Crear nuevo perfil</button>';
+  body += '<button class="btn subtle full" onclick="openProfileManager()">Editar / eliminar perfiles</button>';
+  body += '</div>';
+  openModal({ title: 'Perfiles', body });
+}
+
+function switchProfile(id) {
+  DB.setCurrent(id);
+  closeModal();
+  render();
+}
+
+function openProfileCreate() {
+  const body = `
+    <form>
+      <p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:14px;">El nombre se usa solo en este dispositivo. No se envía a ningún lado. Puede ser solo una inicial si lo prefieres.</p>
+      <div class="field">
+        <label>Nombre o iniciales</label>
+        <input type="text" id="prof-name" placeholder="ej: M." autofocus>
+      </div>
+      <div class="field">
+        <label>Edad o curso (opcional)</label>
+        <input type="text" id="prof-age" placeholder="ej: 6 años, 1º Primaria">
+      </div>
+    </form>
+  `;
+  const footer = `
+    <button class="btn ghost" onclick="closeModal()">Cancelar</button>
+    <button class="btn" onclick="createProfile()">Crear</button>
+  `;
+  openModal({ title: 'Nuevo perfil', body, footer });
+  setTimeout(() => document.getElementById('prof-name')?.focus(), 100);
+}
+
+function createProfile() {
+  const name = document.getElementById('prof-name').value.trim();
+  if (!name) { alert('El nombre no puede estar vacío'); return; }
+  const age = document.getElementById('prof-age').value.trim();
+  DB.createProfile(name, age);
+  closeModal();
+  render();
+}
+
+function openProfileManager() {
+  const data = DB.load();
+  if (data.profiles.length === 0) { openProfileCreate(); return; }
+  let body = '<div style="display:grid; gap:10px;">';
+  data.profiles.forEach(p => {
+    body += `<div class="card" style="margin:0;">
+      <div class="card-h">
+        <div>
+          <h4>${U.esc(p.name)}</h4>
+          <p style="font-size:0.8rem; color:var(--ink-mute);">${p.episodes.length} episodios · ${p.nearMisses.length} casi · ${p.dailyLogs.length} check-ins</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn ghost sm" onclick="renameProfile('${p.id}')">Renombrar</button>
+        <button class="btn danger sm" onclick="deleteProfile('${p.id}')">Eliminar</button>
+      </div>
+    </div>`;
+  });
+  body += '</div>';
+  body += '<div class="divider"></div>';
+  body += '<button class="btn full" onclick="openProfileCreate()">Crear nuevo perfil</button>';
+  openModal({ title: 'Gestionar perfiles', body });
+}
+
+function renameProfile(id) {
+  const data = DB.load();
+  const p = data.profiles.find(x => x.id === id);
+  if (!p) return;
+  const newName = prompt('Nuevo nombre:', p.name);
+  if (newName && newName.trim()) {
+    p.name = newName.trim();
+    DB.updateProfile(p);
+    closeModal();
+    render();
+  }
+}
+
+function deleteProfile(id) {
+  if (!confirm('¿Eliminar este perfil y todos sus datos? No se puede deshacer.')) return;
+  DB.deleteProfile(id);
+  closeModal();
+  render();
+}
+
+/* ============================================================
+   18. ETIQUETAS PERSONALIZADAS
+   ============================================================ */
+
+function openCustomTags() {
+  const p = DB.getCurrent();
+  if (!p) return;
+  const cats = [
+    { key: 'sensorial', label: 'Sensoriales' },
+    { key: 'demanda', label: 'Demanda / social' },
+    { key: 'tempranas', label: 'Señales tempranas' },
+    { key: 'ayuda', label: 'Estrategias que ayudan' },
+    { key: 'lugares', label: 'Lugares' },
+    { key: 'actividades', label: 'Actividades' },
+  ];
+  let body = '<p style="font-size:0.9rem; color:var(--ink-soft); margin-bottom:14px;">Añade etiquetas específicas para este perfil. Cada niño tiene su propio mapa sensorial.</p>';
+  cats.forEach(c => {
+    const items = p.customTags[c.key] || [];
+    body += `<div class="section-h" style="margin-top:14px;">${c.label}</div>`;
+    body += '<div class="chip-grid">';
+    items.forEach((it, idx) => {
+      const label = typeof it === 'string' ? it : it.label;
+      body += `<span class="chip active" data-cat="${c.key}" data-idx="${idx}">${U.esc(label)} <span class="x" onclick="removeCustomTag('${c.key}', ${idx})">×</span></span>`;
+    });
+    body += `</div>`;
+    body += `<div style="display:flex; gap:6px; margin-top:8px;">
+      <input type="text" id="ct-${c.key}" placeholder="Añadir etiqueta de ${c.label.toLowerCase()}">
+      <button class="btn sm" onclick="addCustomTag('${c.key}')">+</button>
+    </div>`;
+  });
+  openModal({ title: 'Etiquetas personalizadas', body });
+}
+
+function addCustomTag(cat) {
+  const p = DB.getCurrent();
+  const input = document.getElementById('ct-' + cat);
+  const v = input.value.trim();
+  if (!v) return;
+  if (!p.customTags[cat]) p.customTags[cat] = [];
+  if (cat === 'lugares' || cat === 'actividades') {
+    p.customTags[cat].push(v);
+  } else {
+    p.customTags[cat].push({ id: 'custom_' + cat + '_' + Date.now(), label: v });
+  }
+  DB.updateProfile(p);
+  closeModal();
+  openCustomTags();
+}
+
+function removeCustomTag(cat, idx) {
+  const p = DB.getCurrent();
+  if (!p.customTags[cat]) return;
+  p.customTags[cat].splice(idx, 1);
+  DB.updateProfile(p);
+  closeModal();
+  openCustomTags();
+}
+
+/* ============================================================
+   19. EXPORTAR / IMPORTAR
+   ============================================================ */
+
+function exportData() {
+  const json = DB.exportAll();
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'cuaderno-de-campo-' + U.todayISO() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      if (!confirm('Importar datos sobrescribirá los registros actuales. ¿Continuar?')) return;
+      if (DB.importAll(ev.target.result)) {
+        alert('Datos importados correctamente.');
+        render();
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+/* ============================================================
+   20. INFORME IMPRIMIBLE
+   ============================================================ */
+
+function printReport() {
+  const p = DB.getCurrent();
+  if (!p) return;
+  const today = new Date();
+  document.getElementById('print-meta').innerHTML =
+    `Perfil: <strong>${U.esc(p.name)}</strong>${p.age ? ' · ' + U.esc(p.age) : ''}<br>
+     Fecha del informe: ${U.fmtDate(today)}<br>
+     Periodo: ${p.episodes.length} episodios · ${p.nearMisses.length} casi-episodios · ${p.dailyLogs.length} check-ins<br>
+     <em style="font-size:0.78rem;">Generado con Cuaderno de Campo. Datos descriptivos para apoyo a la valoración profesional.</em>`;
+  // Asegurar que estamos en patrones para imprimir
+  if (CURRENT_VIEW !== 'patterns') {
+    navigate('patterns');
+    setTimeout(() => window.print(), 200);
+  } else {
+    window.print();
+  }
+}
+
+/* ============================================================
+   21. INICIALIZACIÓN
+   ============================================================ */
+
+function init() {
+  const data = DB.load();
+  if (data.profiles.length === 0) {
+    document.getElementById('welcome').style.display = 'block';
+  } else {
+    if (!data.current) {
+      data.current = data.profiles[0].id;
+      DB.save(data);
+    }
+    render();
+  }
+}
+
+// Esc cierra modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && document.getElementById('modal-root').innerHTML) {
+    closeModal();
+  }
+});
+
+// Iniciar
+init();
+
+</script>
+</body>
+</html>
